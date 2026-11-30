@@ -1,0 +1,811 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gunjan's 30-Day Morning Routine | Fitness Made Simplified</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for gentle timer completion chime -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sunrise: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        coral: {
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        mint: {
+                            50: '#ecfdf5',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and scrollbar styling */
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .sunrise-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #f43f5e 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        .timer-active-ring {
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+        /* Custom checkbox styling */
+        .custom-checkbox:checked {
+            background-color: #10b981;
+            border-color: #10b981;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-24 md:pb-12">
+
+    <!-- Top Brand Bar & Header -->
+    <header class="sunrise-gradient text-white pt-6 pb-16 px-4 sm:px-6 lg:px-8 rounded-b-3xl shadow-lg relative overflow-hidden">
+        <!-- Decorative Sunrise Glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <!-- Top Row: Brand & Trainer Badge -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl accent-gradient flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-sun text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold tracking-tight text-lg sm:text-xl text-white block leading-none">
+                            Fitness Made Simplified
+                        </span>
+                        <span class="text-xs text-amber-300 font-medium tracking-wide uppercase">
+                            Personalized Coaching
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
+                    <i class="fa-solid fa-user-check text-amber-400"></i>
+                    <span class="text-slate-200">Coach: <strong class="text-white font-semibold">Sushant</strong></span>
+                </div>
+            </div>
+
+            <!-- Greeting & Plan Title -->
+            <div class="mt-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-3">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <span>Empty Stomach • 10 Mins Daily</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                    Good Morning, <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-rose-400">Gunjan!</span>
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+                    Your 30-Day Morning Core &amp; Vacuum Challenge. Complete this 10-minute routine right after waking up on an empty stomach for maximum core activation and posture control.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20 space-y-6">
+
+        <!-- Progress Summary Card -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+                <div>
+                    <h2 class="font-display font-bold text-slate-800 text-base sm:text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-500"></i>
+                        <span>30-Day Transformation Progress</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5" id="motivation-text">
+                        Every morning counts! Tap any day below to view or log your routine.
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 self-start sm:self-center">
+                    <div class="text-right">
+                        <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900" id="completed-count">0</span>
+                        <span class="text-sm font-semibold text-slate-400">/ 30 Days</span>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col items-center justify-center">
+                        <span class="text-xs font-bold text-amber-600" id="completion-percent">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full accent-gradient rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+        </section>
+
+        <!-- Two-Column Layout on Desktop: Left = Active Day Routine & Timer, Right = 30-Day Calendar -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Active Day Workout Card (7 cols on lg) -->
+            <section class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100">
+                <!-- Day Header -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="selected-day-badge" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-sm">
+                                Day 1
+                            </span>
+                            <span id="routine-type-badge" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold text-xs">
+                                Routine A (Odd Days)
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mt-2" id="routine-heading">
+                            Morning Core &amp; Lying Vacuum
+                        </h3>
+                    </div>
+
+                    <!-- Day Status Pill -->
+                    <div id="day-status-pill" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 flex items-center gap-1.5">
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Pending</span>
+                    </div>
+                </div>
+
+                <!-- Built-in 30-Second Vacuum Hold Timer -->
+                <div class="my-5 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div id="timer-ring" class="w-14 h-14 rounded-2xl bg-white shadow-sm border border-amber-200 flex items-center justify-center shrink-0">
+                            <span id="timer-display" class="font-display font-extrabold text-xl text-amber-600">30s</span>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-slate-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-stopwatch text-amber-500"></i>
+                                <span>30-Sec Vacuum Hold Timer</span>
+                            </h4>
+                            <p class="text-xs text-slate-600 mt-0.5">
+                                Exhale completely, pull navel to spine &amp; hold for 30s (3 rounds).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                        <button id="timer-toggle-btn" onclick="toggleTimer()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-play" id="timer-icon"></i>
+                            <span id="timer-btn-text">Start 30s</span>
+                        </button>
+                        <button onclick="resetTimer()" title="Reset Timer" class="p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 active:scale-95 transition">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tip Banner -->
+                <div class="mb-4 flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/60">
+                    <i class="fa-brands fa-youtube text-red-600 text-base shrink-0"></i>
+                    <span>Tap any exercise title to open <strong>YouTube posture tutorials</strong>, and check off sets as you go!</span>
+                </div>
+
+                <!-- Exercise Checklist Container -->
+                <div id="exercise-list" class="space-y-3">
+                    <!-- Dynamically populated by JS -->
+                </div>
+
+                <!-- Complete Day CTA Button -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
+                    <button id="mark-day-btn" onclick="toggleDayCompletion()" class="w-full py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base text-white shadow-md transition-all active:scale-[0.99] flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                        <span id="mark-day-btn-text">Mark Day 1 as Completed</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Interactive 30-Day Calendar Grid (5 cols on lg) -->
+            <section class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-check text-rose-500"></i>
+                            <span>30-Day Workout Calendar</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Select a day to switch workouts</p>
+                    </div>
+                    <button onclick="openResetModal()" class="text-xs text-slate-400 hover:text-rose-500 underline transition">
+                        Reset All
+                    </button>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Done
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Odd (Routine A)
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Even (Routine B)
+                    </span>
+                </div>
+
+                <!-- 30-Day Grid -->
+                <div id="calendar-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2.5">
+                    <!-- Dynamically generated 30 day tiles -->
+                </div>
+
+                <!-- Quick Schedule Overview -->
+                <div class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                    <div class="flex items-start gap-2">
+                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold shrink-0">Days 1, 3, 5...</span>
+                        <span>Lying Bed Vacuums, Ab Crunches &amp; Scissors</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold shrink-0">Days 2, 4, 6...</span>
+                        <span>Standing Vacuums, Cat-Camel Poses &amp; Sit-Ups</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Coach Note & Footer Card -->
+        <footer class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Fitness Made Simplified</p>
+                <p class="text-sm text-slate-700 font-medium mt-0.5">
+                    Designed exclusively for <strong>Gunjan</strong> by Coach <strong>Sushant</strong>.
+                </p>
+                <p class="text-xs text-slate-400 mt-0.5">
+                    Tip: Drink 1 glass of lukewarm water 5 mins before starting your empty-stomach routine.
+                </p>
+            </div>
+            <a href="https://wa.me/919899550279?text=Hi%20Sushant,%20I%20have%20a%20question%20about%20my%20morning%20workout%20plan"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm shadow-md transition transform hover:-translate-y-0.5 shrink-0">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Ask Coach Sushant</span>
+            </a>
+        </footer>
+    </main>
+
+    <!-- Floating Mobile/Desktop WhatsApp Button -->
+    <a href="https://wa.me/919899550279?text=Hi%20Sushant,%20I%20have%20a%20question%20about%20my%20morning%20workout%20plan"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with Trainer Sushant on WhatsApp"
+       class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="font-semibold text-sm hidden sm:inline">Chat with Sushant</span>
+    </a>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-message">Day 1 Completed! Great job Gunjan!</span>
+        </div>
+    </div>
+
+    <!-- Custom Reset Confirmation Modal (No native alert/confirm) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Reset 30-Day Progress?</h3>
+            <p class="text-sm text-slate-600 mt-1.5">
+                This will clear all completed days and exercise checkmarks so you can restart your 30-day challenge from Day 1.
+            </p>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                    Cancel
+                </button>
+                <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+                    Yes, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. WORKOUT PLAN DATA CONFIGURATION
+        // ==========================================
+        const WORKOUT_ROUTINES = {
+            A: {
+                badge: "Routine A • Odd Days (1, 3, 5...)",
+                badgeClass: "bg-amber-100 text-amber-800",
+                title: "Lying Core & Vacuum Activation",
+                exercises: [
+                    {
+                        id: "a1",
+                        name: "Vacuum Exercises (Lying on Bed)",
+                        reps: "30 secs × 3 rounds",
+                        notes: "Exhale all air, pull stomach inward toward spine, hold gently.",
+                        youtubeUrl: "https://www.youtube.com/results?search_query=lying+stomach+vacuum+exercise+proper+form"
+                    },
+                    {
+                        id: "a2",
+                        name: "Ab Crunches",
+                        reps: "15 reps × 3 sets",
+                        notes: "Keep lower back pressed down, exhale as you lift shoulders.",
+                        youtubeUrl: "https://www.youtube.com/results?search_query=ab+crunches+proper+form+tutorial"
+                    },
+                    {
+                        id: "a3",
+                        name: "Scissors",
+                        reps: "15 reps × 3 sets",
+                        notes: "Engage lower abs, keep legs straight and controlled.",
+                        youtubeUrl: "https://www.youtube.com/results?search_query=scissors+abs+exercise+proper+form"
+                    }
+                ]
+            },
+            B: {
+                badge: "Routine B • Even Days (2, 4, 6...)",
+                badgeClass: "bg-sky-100 text-sky-800",
+                title: "Standing Vacuum & Spine Mobility",
+                exercises: [
+                    {
+                        id: "b1",
+                        name: "Vacuum Exercises (Standing)",
+                        reps: "30 secs × 3 rounds",
+                        notes: "Stand tall, hands on hips, exhale fully and draw belly button in.",
+                        youtubeUrl: "https://www.youtube.com/results?search_query=standing+stomach+vacuum+exercise+proper+form"
+                    },
+                    {
+                        id: "b2",
+                        name: "Cat-Camel Poses",
+                        reps: "3 rounds × 10 reps each",
+                        notes: "Move slowly with your breath to mobilize the spine.",
+                        youtubeUrl: "https://www.youtube.com/results?search_query=cat+camel+stretch+pose+proper+form"
+                    },
+                    {
+                        id: "b3",
+                        name: "Sit-Ups",
+                        reps: "15 reps × 3 sets",
+                        notes: "Controlled rise and slow descent without pulling on your neck.",
+                        youtubeUrl: "https://www.youtube.com/results?search_query=sit+ups+proper+form+tutorial"
+                    }
+                ]
+            }
+        };
+
+        // ==========================================
+        // 2. APPLICATION STATE & LOCAL STORAGE
+        // ==========================================
+        const STORAGE_KEY = "gunjan_morning_workout_v1";
+
+        let appState = {
+            selectedDay: 1,
+            completedDays: {},      // e.g., { "1": true, "2": true }
+            exerciseChecks: {}      // e.g., { "1": { "a1": true, "a2": false } }
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = {
+                        selectedDay: parsed.selectedDay || 1,
+                        completedDays: parsed.completedDays || {},
+                        exerciseChecks: parsed.exerciseChecks || {}
+                    };
+                } else {
+                    // Default to first incomplete day (Day 1)
+                    appState.selectedDay = 1;
+                }
+            } catch (e) {
+                console.error("Could not load state from localStorage:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Could not save state to localStorage:", e);
+            }
+        }
+
+        // ==========================================
+        // 3. UI RENDERING FUNCTIONS
+        // ==========================================
+        function getRoutineForDay(dayNumber) {
+            return (dayNumber % 2 !== 0) ? WORKOUT_ROUTINES.A : WORKOUT_ROUTINES.B;
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById("calendar-grid");
+            grid.innerHTML = "";
+
+            for (let day = 1; day <= 30; day++) {
+                const isSelected = appState.selectedDay === day;
+                const isCompleted = !!appState.completedDays[day];
+                const isOdd = day % 2 !== 0;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectDay(day);
+
+                // Base classes
+                let classes = "relative flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border text-xs font-bold transition-all active:scale-95 ";
+
+                if (isCompleted && isSelected) {
+                    classes += "bg-emerald-600 text-white border-emerald-700 ring-2 ring-offset-2 ring-emerald-500 shadow-md";
+                } else if (isCompleted) {
+                    classes += "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100";
+                } else if (isSelected) {
+                    classes += "bg-slate-900 text-white border-slate-900 ring-2 ring-offset-2 ring-amber-400 shadow-md";
+                } else {
+                    classes += "bg-slate-50 text-slate-700 border-slate-200/80 hover:bg-white hover:border-slate-300";
+                }
+
+                btn.className = classes;
+
+                // Routine indicator dot or check icon
+                let indicatorHtml = "";
+                if (isCompleted) {
+                    indicatorHtml = `<i class="fa-solid fa-circle-check text-[11px] mt-1 ${isSelected ? 'text-emerald-200' : 'text-emerald-600'}"></i>`;
+                } else {
+                    const dotColor = isOdd ? "bg-amber-400" : "bg-sky-400";
+                    indicatorHtml = `<span class="w-1.5 h-1.5 rounded-full ${dotColor} mt-1.5"></span>`;
+                }
+
+                btn.innerHTML = `
+                    <span class="text-[10px] uppercase opacity-70 font-medium">Day</span>
+                    <span class="font-display text-sm leading-tight">${day}</span>
+                    ${indicatorHtml}
+                `;
+
+                grid.appendChild(btn);
+            }
+        }
+
+        function renderActiveWorkout() {
+            const day = appState.selectedDay;
+            const routine = getRoutineForDay(day);
+            const isDayDone = !!appState.completedDays[day];
+            const dayChecks = appState.exerciseChecks[day] || {};
+
+            // Update Header Badges
+            document.getElementById("selected-day-badge").textContent = `Day ${day}`;
+            const typeBadge = document.getElementById("routine-type-badge");
+            typeBadge.textContent = routine.badge;
+            typeBadge.className = `px-3 py-1 rounded-lg font-semibold text-xs ${routine.badgeClass}`;
+            document.getElementById("routine-heading").textContent = routine.title;
+
+            // Update Day Status Pill
+            const statusPill = document.getElementById("day-status-pill");
+            if (isDayDone) {
+                statusPill.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 flex items-center gap-1.5";
+                statusPill.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>Completed</span>`;
+            } else {
+                statusPill.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 flex items-center gap-1.5";
+                statusPill.innerHTML = `<i class="fa-regular fa-clock"></i><span>Pending</span>`;
+            }
+
+            // Render Exercises List
+            const listContainer = document.getElementById("exercise-list");
+            listContainer.innerHTML = "";
+
+            routine.exercises.forEach((ex, index) => {
+                const isChecked = !!dayChecks[ex.id];
+
+                const card = document.createElement("div");
+                card.className = `group rounded-2xl border p-4 transition-all flex items-start gap-3.5 ${
+                    isChecked
+                        ? "bg-emerald-50/50 border-emerald-200"
+                        : "bg-white border-slate-200 hover:border-amber-300 hover:shadow-sm"
+                }`;
+
+                card.innerHTML = `
+                    <!-- Individual Exercise Checkbox -->
+                    <div class="pt-0.5">
+                        <input type="checkbox"
+                               id="chk-${ex.id}"
+                               ${isChecked ? "checked" : ""}
+                               onchange="toggleExerciseCheck('${ex.id}')"
+                               aria-label="Mark ${ex.name} as done"
+                               class="custom-checkbox w-5 h-5 rounded-md border-2 border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer transition">
+                    </div>
+
+                    <!-- Clickable Exercise Info redirecting to YouTube Search -->
+                    <a href="${ex.youtubeUrl}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex-1 min-w-0 block">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-display font-bold text-sm sm:text-base ${isChecked ? 'line-through text-slate-400' : 'text-slate-900 group-hover:text-amber-600'} transition">
+                                ${index + 1}. ${ex.name}
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                                ${ex.reps}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                            ${ex.notes}
+                        </p>
+                        <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 group-hover:underline">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>Watch Posture Guide on YouTube</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </div>
+                    </a>
+                `;
+
+                listContainer.appendChild(card);
+            });
+
+            // Update Primary Complete Day Button
+            const markBtn = document.getElementById("mark-day-btn");
+            const markBtnText = document.getElementById("mark-day-btn-text");
+
+            if (isDayDone) {
+                markBtn.className = "w-full py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 transition-all active:scale-[0.99] flex items-center justify-center gap-2";
+                markBtn.innerHTML = `
+                    <i class="fa-solid fa-check-double text-lg text-emerald-600"></i>
+                    <span>Day ${day} Completed! (Tap to Undo)</span>
+                `;
+            } else {
+                markBtn.className = "w-full py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base text-white shadow-md transition-all active:scale-[0.99] flex items-center justify-center gap-2 accent-gradient hover:opacity-95";
+                markBtn.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-lg"></i>
+                    <span>Mark Day ${day} as Completed</span>
+                `;
+            }
+        }
+
+        function updateProgressUI() {
+            const totalCompleted = Object.values(appState.completedDays).filter(Boolean).length;
+            const percentage = Math.round((totalCompleted / 30) * 100);
+
+            document.getElementById("completed-count").textContent = totalCompleted;
+            document.getElementById("completion-percent").textContent = `${percentage}%`;
+            document.getElementById("progress-bar").style.width = `${percentage}%`;
+
+            const motivationEl = document.getElementById("motivation-text");
+            if (totalCompleted === 0) {
+                motivationEl.textContent = "Start strong today, Gunjan! Consistency builds a strong core.";
+            } else if (totalCompleted < 10) {
+                motivationEl.textContent = `Awesome start! You've conquered ${totalCompleted} morning${totalCompleted > 1 ? 's' : ''}. Keep the momentum!`;
+            } else if (totalCompleted < 20) {
+                motivationEl.textContent = `You're building an unstoppable habit! Over one-third of the challenge done.`;
+            } else if (totalCompleted < 30) {
+                motivationEl.textContent = `Incredible discipline, Gunjan! Almost at the 30-day finish line!`;
+            } else {
+                motivationEl.textContent = `30/30 Days Completed! Champion effort — message Coach Sushant to celebrate!`;
+            }
+        }
+
+        // ==========================================
+        // 4. INTERACTION HANDLERS
+        // ==========================================
+        function selectDay(day) {
+            appState.selectedDay = day;
+            saveState();
+            renderCalendar();
+            renderActiveWorkout();
+        }
+
+        function toggleExerciseCheck(exerciseId) {
+            const day = appState.selectedDay;
+            if (!appState.exerciseChecks[day]) {
+                appState.exerciseChecks[day] = {};
+            }
+            appState.exerciseChecks[day][exerciseId] = !appState.exerciseChecks[day][exerciseId];
+
+            // Auto-check if all 3 exercises for the day are checked
+            const routine = getRoutineForDay(day);
+            const allChecked = routine.exercises.every(ex => appState.exerciseChecks[day][ex.id]);
+
+            if (allChecked && !appState.completedDays[day]) {
+                appState.completedDays[day] = true;
+                showToast(`All exercises done! Day ${day} marked complete!`);
+            }
+
+            saveState();
+            renderCalendar();
+            renderActiveWorkout();
+            updateProgressUI();
+        }
+
+        function toggleDayCompletion() {
+            const day = appState.selectedDay;
+            const currentlyDone = !!appState.completedDays[day];
+            const routine = getRoutineForDay(day);
+
+            if (!currentlyDone) {
+                appState.completedDays[day] = true;
+                // Also mark individual exercises checked for visual consistency
+                if (!appState.exerciseChecks[day]) appState.exerciseChecks[day] = {};
+                routine.exercises.forEach(ex => {
+                    appState.exerciseChecks[day][ex.id] = true;
+                });
+                showToast(`Way to go Gunjan! Day ${day} completed!`);
+            } else {
+                delete appState.completedDays[day];
+                showToast(`Day ${day} marked as pending.`, false);
+            }
+
+            saveState();
+            renderCalendar();
+            renderActiveWorkout();
+            updateProgressUI();
+        }
+
+        // ==========================================
+        // 5. BUILT-IN 30-SECOND VACUUM TIMER & CHIME
+        // ==========================================
+        let timerSeconds = 30;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function playGentleChime() {
+            try {
+                if (typeof Tone !== "undefined") {
+                    const synth = new Tone.Synth({
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 1 }
+                    }).toDestination();
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "8n", now);
+                    synth.triggerAttackRelease("E5", "8n", now + 0.15);
+                    synth.triggerAttackRelease("G5", "4n", now + 0.3);
+                }
+            } catch (e) {
+                // Audio fallback silent if blocked
+            }
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById("timer-display");
+            const ring = document.getElementById("timer-ring");
+            display.textContent = `${timerSeconds}s`;
+
+            if (isTimerRunning) {
+                ring.classList.add("timer-active-ring", "border-amber-500");
+            } else {
+                ring.classList.remove("timer-active-ring", "border-amber-500");
+            }
+        }
+
+        function toggleTimer() {
+            const btnText = document.getElementById("timer-btn-text");
+            const btnIcon = document.getElementById("timer-icon");
+
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btnText.textContent = "Resume";
+                btnIcon.className = "fa-solid fa-play";
+                updateTimerDisplay();
+            } else {
+                if (timerSeconds <= 0) timerSeconds = 30;
+                isTimerRunning = true;
+                btnText.textContent = "Pause";
+                btnIcon.className = "fa-solid fa-pause";
+                updateTimerDisplay();
+
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    updateTimerDisplay();
+
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btnText.textContent = "Restart 30s";
+                        btnIcon.className = "fa-solid fa-play";
+                        updateTimerDisplay();
+                        playGentleChime();
+                        showToast("30-second vacuum hold complete! Breathe & relax.");
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = 30;
+            document.getElementById("timer-btn-text").textContent = "Start 30s";
+            document.getElementById("timer-icon").className = "fa-solid fa-play";
+            updateTimerDisplay();
+        }
+
+        // ==========================================
+        // 6. TOAST & RESET MODAL HELPERS
+        // ==========================================
+        let toastTimeout = null;
+
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            const iconEl = document.getElementById("toast-icon");
+
+            msgEl.textContent = message;
+            iconEl.className = isSuccess
+                ? "fa-solid fa-circle-check text-emerald-400 text-lg"
+                : "fa-solid fa-circle-info text-amber-400 text-lg";
+
+            toast.classList.remove("opacity-0", "-translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "-translate-y-4");
+            }, 3000);
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById("reset-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById("reset-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function confirmResetProgress() {
+            appState = {
+                selectedDay: 1,
+                completedDays: {},
+                exerciseChecks: {}
+            };
+            saveState();
+            closeResetModal();
+            resetTimer();
+            renderCalendar();
+            renderActiveWorkout();
+            updateProgressUI();
+            showToast("Progress reset to Day 1.", false);
+        }
+
+        // ==========================================
+        // 7. INITIALIZE APP ON LOAD
+        // ==========================================
+        window.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            renderCalendar();
+            renderActiveWorkout();
+            updateProgressUI();
+        });
+    </script>
+</body>
+</html>
+```
