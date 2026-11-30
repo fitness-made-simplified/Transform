@@ -2,810 +2,1657 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gunjan's 30-Day Morning Routine | Fitness Made Simplified</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome for crisp icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Tone.js for gentle timer completion chime -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gunjan's 30-Day Morning Routine | Fitness Made Simplified</title>
+  <style>
+    /* =====================================================================
+       CSS DESIGN TOKENS & MOBILE-FIRST STYLES (ZERO EXTERNAL DEPENDENCIES)
+       ===================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hero-start: #0f172a;
+      --bg-hero-end: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --accent-amber: #f59e0b;
+      --accent-amber-dark: #d97706;
+      --accent-rose: #f43f5e;
+      --accent-sky: #0284c7;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --success-solid: #10b981;
+      --whatsapp-green: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --shadow-card: 0 6px 24px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 12px 28px -4px rgba(15, 23, 42, 0.2);
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        sunrise: {
-                            50: '#fffbeb',
-                            100: '#fef3c7',
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        },
-                        coral: {
-                            500: '#f43f5e',
-                            600: '#e11d48',
-                        },
-                        mint: {
-                            50: '#ecfdf5',
-                            500: '#10b981',
-                            600: '#059669',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom subtle animations and scrollbar styling */
-        body {
-            background-color: #f8fafc;
-            color: #0f172a;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .sunrise-gradient {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
-        }
-        .accent-gradient {
-            background: linear-gradient(135deg, #f59e0b 0%, #f43f5e 100%);
-        }
-        .card-shadow {
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
-        }
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.05); opacity: 0.3; }
-            100% { transform: scale(0.95); opacity: 0.7; }
-        }
-        .timer-active-ring {
-            animation: pulse-ring 2s infinite ease-in-out;
-        }
-        /* Custom checkbox styling */
-        .custom-checkbox:checked {
-            background-color: #10b981;
-            border-color: #10b981;
-        }
-    </style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 96px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       HEADER & HERO BANNER
+       ===================================================================== */
+    .hero-header {
+      background: linear-gradient(135deg, var(--bg-hero-start) 0%, var(--bg-hero-end) 100%);
+      color: #ffffff;
+      padding: 20px 16px 68px 16px;
+      border-bottom-left-radius: var(--radius-lg);
+      border-bottom-right-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.35);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 40px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateX(-2px);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-amber) 0%, var(--accent-rose) 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: #fcd34d;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .coach-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      min-height: 40px;
+    }
+
+    .coach-pill strong {
+      color: #ffffff;
+    }
+
+    .btn-whatsapp-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-full);
+      background-color: var(--whatsapp-green);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-height: 40px;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-whatsapp-header:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, #fcd34d 0%, #fb7185 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      margin: 10px 0 0 0;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+
+    /* =====================================================================
+       MAIN CONTENT & CARDS
+       ===================================================================== */
+    .main-content {
+      margin-top: -42px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Progress Summary Card */
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-heading {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .progress-subtext {
+      margin: 4px 0 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 74px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: block;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-amber) 0%, var(--success-solid) 100%);
+      border-radius: var(--radius-full);
+      transition: width 0.4s ease;
+    }
+
+    /* Responsive Two-Column Grid on Desktop */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .workspace-grid {
+        grid-template-columns: 7fr 5fr;
+      }
+      .card {
+        padding: 24px;
+      }
+    }
+
+    /* =====================================================================
+       ACTIVE WORKOUT ROUTINE CARD
+       ===================================================================== */
+    .routine-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .day-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: var(--text-primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-right: 8px;
+    }
+
+    .routine-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-odd {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-even {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .routine-title {
+      margin: 10px 0 0 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .status-pill.done {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    /* 30-Second Vacuum Hold Timer */
+    .timer-box {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .timer-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .timer-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .timer-dial {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid var(--accent-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-amber-dark);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .timer-dial.running {
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+      box-shadow: 0 0 0 5px rgba(244, 63, 94, 0.16);
+    }
+
+    .timer-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .timer-desc {
+      margin: 2px 0 0 0;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-timer-primary {
+      flex: 1;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-amber-dark);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .btn-timer-primary:hover {
+      background: #b45309;
+    }
+
+    .btn-timer-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-timer-secondary {
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 1px solid #d97706;
+      color: #92400e;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-timer-secondary:hover {
+      background: #fef3c7;
+    }
+
+    .chime-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .helper-note {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    /* Exercise Checklist Cards */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exercise-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .exercise-item:hover {
+      border-color: #cbd5e1;
+    }
+
+    .exercise-item.completed {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .exercise-checkbox {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      accent-color: var(--success-solid);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .exercise-link {
+      flex: 1;
+      min-width: 0;
+      display: block;
+    }
+
+    .exercise-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .exercise-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: color 0.15s ease;
+    }
+
+    .exercise-link:hover .exercise-name {
+      color: var(--accent-amber-dark);
+      text-decoration: underline;
+    }
+
+    .exercise-item.completed .exercise-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .exercise-reps {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .exercise-cue {
+      margin: 4px 0 0 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .youtube-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .youtube-cta:hover {
+      text-decoration: underline;
+    }
+
+    /* Mark Day Done Button */
+    .day-action-wrap {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn-mark-day {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--text-primary) 0%, #334155 100%);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.35);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-mark-day:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-mark-day:active {
+      transform: scale(0.99);
+    }
+
+    .btn-mark-day.is-done {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 2px solid var(--success-solid);
+      box-shadow: none;
+    }
+
+    /* =====================================================================
+       30-DAY CALENDAR CARD
+       ===================================================================== */
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .calendar-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .btn-reset-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: underline;
+      padding: 4px 6px;
+    }
+
+    .btn-reset-link:hover {
+      color: var(--accent-rose);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-done { background: var(--success-solid); }
+    .dot-odd { background: var(--accent-amber); }
+    .dot-even { background: var(--accent-sky); }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .calendar-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .calendar-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .day-tile {
+      min-height: 56px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .day-tile:hover {
+      border-color: #94a3b8;
+      background: #ffffff;
+    }
+
+    .day-tile:active {
+      transform: scale(0.95);
+    }
+
+    .day-tile.completed {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .day-tile.selected {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent-amber);
+    }
+
+    .day-tile.completed.selected {
+      background: var(--success-solid);
+      color: #ffffff;
+      border-color: var(--success-solid);
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--success-solid);
+    }
+
+    .day-tile-num {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .day-tile-sub {
+      font-size: 0.66rem;
+      font-weight: 700;
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+
+    .routine-summary-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* =====================================================================
+       FOOTER, FLOATING WHATSAPP & TOAST / MODAL
+       ===================================================================== */
+    .footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-brand {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber-dark);
+    }
+
+    .footer-text {
+      margin: 4px 0 0 0;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .footer-tip {
+      margin: 4px 0 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: var(--radius-full);
+      background: var(--whatsapp-green);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .floating-wa:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -24px);
+      z-index: 60;
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow-float);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-desc {
+      margin: 8px 0 18px 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #dc2626;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between pb-24 md:pb-12">
-
-    <!-- Top Brand Bar & Header -->
-    <header class="sunrise-gradient text-white pt-6 pb-16 px-4 sm:px-6 lg:px-8 rounded-b-3xl shadow-lg relative overflow-hidden">
-        <!-- Decorative Sunrise Glow -->
-        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-5xl mx-auto relative z-10">
-            <!-- Top Row: Brand & Trainer Badge -->
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl accent-gradient flex items-center justify-center shadow-md">
-                        <i class="fa-solid fa-sun text-white text-lg"></i>
-                    </div>
-                    <div>
-                        <span class="font-display font-bold tracking-tight text-lg sm:text-xl text-white block leading-none">
-                            Fitness Made Simplified
-                        </span>
-                        <span class="text-xs text-amber-300 font-medium tracking-wide uppercase">
-                            Personalized Coaching
-                        </span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
-                    <i class="fa-solid fa-user-check text-amber-400"></i>
-                    <span class="text-slate-200">Coach: <strong class="text-white font-semibold">Sushant</strong></span>
-                </div>
-            </div>
-
-            <!-- Greeting & Plan Title -->
-            <div class="mt-2">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-3">
-                    <i class="fa-solid fa-mug-hot"></i>
-                    <span>Empty Stomach • 10 Mins Daily</span>
-                </div>
-                <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                    Good Morning, <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-rose-400">Gunjan!</span>
-                </h1>
-                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
-                    Your 30-Day Morning Core &amp; Vacuum Challenge. Complete this 10-minute routine right after waking up on an empty stomach for maximum core activation and posture control.
-                </p>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20 space-y-6">
-
-        <!-- Progress Summary Card -->
-        <section class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
-                <div>
-                    <h2 class="font-display font-bold text-slate-800 text-base sm:text-lg flex items-center gap-2">
-                        <i class="fa-solid fa-trophy text-amber-500"></i>
-                        <span>30-Day Transformation Progress</span>
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5" id="motivation-text">
-                        Every morning counts! Tap any day below to view or log your routine.
-                    </p>
-                </div>
-                <div class="flex items-center gap-4 self-start sm:self-center">
-                    <div class="text-right">
-                        <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900" id="completed-count">0</span>
-                        <span class="text-sm font-semibold text-slate-400">/ 30 Days</span>
-                    </div>
-                    <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col items-center justify-center">
-                        <span class="text-xs font-bold text-amber-600" id="completion-percent">0%</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Progress Bar -->
-            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-                <div id="progress-bar" class="h-full accent-gradient rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
-            </div>
-        </section>
-
-        <!-- Two-Column Layout on Desktop: Left = Active Day Routine & Timer, Right = 30-Day Calendar -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- Active Day Workout Card (7 cols on lg) -->
-            <section class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100">
-                <!-- Day Header -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span id="selected-day-badge" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-sm">
-                                Day 1
-                            </span>
-                            <span id="routine-type-badge" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold text-xs">
-                                Routine A (Odd Days)
-                            </span>
-                        </div>
-                        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mt-2" id="routine-heading">
-                            Morning Core &amp; Lying Vacuum
-                        </h3>
-                    </div>
-
-                    <!-- Day Status Pill -->
-                    <div id="day-status-pill" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 flex items-center gap-1.5">
-                        <i class="fa-regular fa-clock"></i>
-                        <span>Pending</span>
-                    </div>
-                </div>
-
-                <!-- Built-in 30-Second Vacuum Hold Timer -->
-                <div class="my-5 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="flex items-center gap-3.5">
-                        <div id="timer-ring" class="w-14 h-14 rounded-2xl bg-white shadow-sm border border-amber-200 flex items-center justify-center shrink-0">
-                            <span id="timer-display" class="font-display font-extrabold text-xl text-amber-600">30s</span>
-                        </div>
-                        <div>
-                            <h4 class="font-display font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                                <i class="fa-solid fa-stopwatch text-amber-500"></i>
-                                <span>30-Sec Vacuum Hold Timer</span>
-                            </h4>
-                            <p class="text-xs text-slate-600 mt-0.5">
-                                Exhale completely, pull navel to spine &amp; hold for 30s (3 rounds).
-                            </p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                        <button id="timer-toggle-btn" onclick="toggleTimer()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-play" id="timer-icon"></i>
-                            <span id="timer-btn-text">Start 30s</span>
-                        </button>
-                        <button onclick="resetTimer()" title="Reset Timer" class="p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 active:scale-95 transition">
-                            <i class="fa-solid fa-rotate-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tip Banner -->
-                <div class="mb-4 flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/60">
-                    <i class="fa-brands fa-youtube text-red-600 text-base shrink-0"></i>
-                    <span>Tap any exercise title to open <strong>YouTube posture tutorials</strong>, and check off sets as you go!</span>
-                </div>
-
-                <!-- Exercise Checklist Container -->
-                <div id="exercise-list" class="space-y-3">
-                    <!-- Dynamically populated by JS -->
-                </div>
-
-                <!-- Complete Day CTA Button -->
-                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
-                    <button id="mark-day-btn" onclick="toggleDayCompletion()" class="w-full py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base text-white shadow-md transition-all active:scale-[0.99] flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700">
-                        <i class="fa-solid fa-circle-check text-lg"></i>
-                        <span id="mark-day-btn-text">Mark Day 1 as Completed</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- Interactive 30-Day Calendar Grid (5 cols on lg) -->
-            <section class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2">
-                            <i class="fa-regular fa-calendar-check text-rose-500"></i>
-                            <span>30-Day Workout Calendar</span>
-                        </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Select a day to switch workouts</p>
-                    </div>
-                    <button onclick="openResetModal()" class="text-xs text-slate-400 hover:text-rose-500 underline transition">
-                        Reset All
-                    </button>
-                </div>
-
-                <!-- Legend -->
-                <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600 mb-4 pb-3 border-b border-slate-100">
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Done
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Odd (Routine A)
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Even (Routine B)
-                    </span>
-                </div>
-
-                <!-- 30-Day Grid -->
-                <div id="calendar-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2.5">
-                    <!-- Dynamically generated 30 day tiles -->
-                </div>
-
-                <!-- Quick Schedule Overview -->
-                <div class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
-                    <div class="flex items-start gap-2">
-                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold shrink-0">Days 1, 3, 5...</span>
-                        <span>Lying Bed Vacuums, Ab Crunches &amp; Scissors</span>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold shrink-0">Days 2, 4, 6...</span>
-                        <span>Standing Vacuums, Cat-Camel Poses &amp; Sit-Ups</span>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Coach Note & Footer Card -->
-        <footer class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+<body>
+  <!-- =====================================================================
+       HEADER SECTION
+       ===================================================================== -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <a href="./profile.html?id=Gunjan322" class="back-link" aria-label="Back to Gunjan's Profile">
+            <span aria-hidden="true">←</span>
+            <span>Back to Profile</span>
+          </a>
+          <div class="brand-lockup">
+            <div class="brand-icon" aria-hidden="true">☀️</div>
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Fitness Made Simplified</p>
-                <p class="text-sm text-slate-700 font-medium mt-0.5">
-                    Designed exclusively for <strong>Gunjan</strong> by Coach <strong>Sushant</strong>.
-                </p>
-                <p class="text-xs text-slate-400 mt-0.5">
-                    Tip: Drink 1 glass of lukewarm water 5 mins before starting your empty-stomach routine.
-                </p>
+              <span class="brand-title">Fitness Made Simplified</span>
+              <span class="brand-subtitle">Morning Core Plan</span>
             </div>
-            <a href="https://wa.me/919899550279?text=Hi%20Sushant,%20I%20have%20a%20question%20about%20my%20morning%20workout%20plan"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm shadow-md transition transform hover:-translate-y-0.5 shrink-0">
-                <i class="fa-brands fa-whatsapp text-xl"></i>
-                <span>Ask Coach Sushant</span>
-            </a>
-        </footer>
-    </main>
-
-    <!-- Floating Mobile/Desktop WhatsApp Button -->
-    <a href="https://wa.me/919899550279?text=Hi%20Sushant,%20I%20have%20a%20question%20about%20my%20morning%20workout%20plan"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Chat with Trainer Sushant on WhatsApp"
-       class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
-        <i class="fa-brands fa-whatsapp text-2xl"></i>
-        <span class="font-semibold text-sm hidden sm:inline">Chat with Sushant</span>
-    </a>
-
-    <!-- Toast Notification Banner -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
-        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium border border-slate-700">
-            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
-            <span id="toast-message">Day 1 Completed! Great job Gunjan!</span>
+          </div>
         </div>
+
+        <div class="header-actions">
+          <div class="coach-pill">
+            <span>Trainer:</span>
+            <strong>Sushant</strong>
+          </div>
+          <a
+            href="https://wa.me/919899550279?text=Hi%20Sushant%2C%20I%27m%20Gunjan%20checking%20in%20on%20my%20morning%20workout"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp-header"
+          >
+            <span aria-hidden="true">💬</span>
+            <span>WhatsApp Coach Sushant</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-pill">
+        <span aria-hidden="true">⏱️</span>
+        <span>10 Mins • Empty Stomach • 30-Day Plan</span>
+      </div>
+      <h1 class="hero-title">Gunjan's Morning Routine, <span>Simplified</span></h1>
+      <p class="hero-desc">
+        Perform this focused 10-minute empty-stomach routine every morning with Trainer Sushant. Tap any exercise for posture guidance, check off sets, and track all 30 days.
+      </p>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN APPLICATION CONTAINER
+       ===================================================================== -->
+  <main class="container main-content">
+    <!-- 30-Day Progress & Streak Card -->
+    <section class="card" aria-label="30-Day Progress Summary">
+      <div class="progress-top">
+        <div>
+          <h2 class="progress-heading">30-Day Morning Consistency</h2>
+          <p class="progress-subtext" id="progress-encouragement">
+            Ready when you are, Gunjan! Start Day 1 on an empty stomach.
+          </p>
+        </div>
+        <div class="stats-cluster">
+          <div class="stat-box">
+            <span class="stat-value" id="completed-count">0/30</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="streak-count">0d</span>
+            <span class="stat-label">Streak</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="percent-count">0%</span>
+            <span class="stat-label">Progress</span>
+          </div>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
+        <div class="progress-fill" id="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace: Selected Day Routine + 30-Day Calendar -->
+    <div class="workspace-grid">
+      <!-- Left: Selected Day Workout & 30s Vacuum Timer -->
+      <section class="card" aria-label="Selected Day Workout">
+        <div class="routine-header">
+          <div>
+            <div>
+              <span class="day-badge" id="active-day-badge">Day 1</span>
+              <span class="routine-badge badge-odd" id="active-routine-badge">Odd Day • Routine A</span>
+            </div>
+            <h2 class="routine-title" id="active-routine-title">Lying Vacuum &amp; Core Activation</h2>
+          </div>
+          <div class="status-pill" id="active-day-status">
+            <span id="status-icon">⏳</span>
+            <span id="status-text">Not Done Yet</span>
+          </div>
+        </div>
+
+        <!-- Built-in 30-Second Countdown Timer for Vacuum Holds -->
+        <div class="timer-box" aria-label="30-Second Vacuum Hold Timer">
+          <div class="timer-info">
+            <div class="timer-dial" id="timer-dial">30s</div>
+            <div>
+              <h3 class="timer-title">30-Sec Vacuum Hold Timer</h3>
+              <p class="timer-desc">Exhale fully, draw belly button inward, hold steady (3 rounds).</p>
+              <label class="chime-toggle">
+                <input type="checkbox" id="chime-enabled" checked />
+                <span>Play gentle chime when 30s ends</span>
+              </label>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="btn-timer-primary" id="timer-start-btn" onclick="toggleTimer()">
+              <span id="timer-start-icon">▶</span>
+              <span id="timer-start-label">Start 30s</span>
+            </button>
+            <button type="button" class="btn-timer-secondary" onclick="resetTimer()">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="helper-note">
+          💡 <strong>Tip:</strong> Click any exercise name or <em>Watch Posture on YouTube</em> to view form videos in a new tab, or use the checkbox on the left to log each exercise.
+        </div>
+
+        <!-- Exercise List -->
+        <div class="exercise-list" id="exercise-list"></div>
+
+        <!-- Quick Mark Day Done CTA -->
+        <div class="day-action-wrap">
+          <button type="button" class="btn-mark-day" id="mark-day-btn" onclick="toggleActiveDayDone()">
+            <span id="mark-day-btn-icon">✓</span>
+            <span id="mark-day-btn-text">Mark Day 1 Done</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Interactive 30-Day Calendar -->
+      <aside class="card" aria-label="30-Day Workout Calendar">
+        <div class="calendar-header">
+          <h2 class="calendar-title">30-Day Calendar</h2>
+          <button type="button" class="btn-reset-link" onclick="openResetModal()">Reset Progress</button>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="dot dot-done"></span> Completed</span>
+          <span class="legend-item"><span class="dot dot-odd"></span> Odd (Routine A)</span>
+          <span class="legend-item"><span class="dot dot-even"></span> Even (Routine B)</span>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="routine-summary-box">
+          <div><strong>Odd Days (1, 3, 5… 29):</strong> Vacuum lying on bed (30s × 3), Ab crunches (15 × 3), Scissors (15 × 3).</div>
+          <div><strong>Even Days (2, 4, 6… 30):</strong> Vacuum standing (30s × 3), Cat camel poses (3 × 10), Sit ups (15 × 3).</div>
+        </div>
+      </aside>
     </div>
 
-    <!-- Custom Reset Confirmation Modal (No native alert/confirm) -->
-    <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
-                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
-            </div>
-            <h3 class="font-display font-bold text-lg text-slate-900">Reset 30-Day Progress?</h3>
-            <p class="text-sm text-slate-600 mt-1.5">
-                This will clear all completed days and exercise checkmarks so you can restart your 30-day challenge from Day 1.
-            </p>
-            <div class="mt-6 flex items-center justify-end gap-3">
-                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
-                    Cancel
-                </button>
-                <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
-                    Yes, Reset
-                </button>
-            </div>
-        </div>
+    <!-- Footer Note -->
+    <footer class="card footer-card">
+      <div>
+        <div class="footer-brand">Fitness Made Simplified</div>
+        <p class="footer-text">Prepared for Gunjan by Coach Sushant • WhatsApp: +91 98995 50279</p>
+        <p class="footer-tip">Progress is saved automatically in this browser for Gunjan322.</p>
+      </div>
+      <a href="./profile.html?id=Gunjan322" class="back-link" style="color: var(--text-primary); background: var(--bg-subtle); border-color: var(--border-light);">
+        <span>← Return to Profile</span>
+      </a>
+    </footer>
+  </main>
+
+  <!-- Floating WhatsApp Quick Check-In Button -->
+  <a
+    href="https://wa.me/919899550279?text=Hi%20Sushant%2C%20I%27m%20Gunjan%20checking%20in%20on%20my%20morning%20workout"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="Message Trainer Sushant on WhatsApp"
+  >
+    <span aria-hidden="true">💬</span>
+    <span>Check In With Sushant</span>
+  </a>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h3 class="modal-title" id="reset-modal-title">Reset All 30 Days?</h3>
+      <p class="modal-desc">
+        This will clear Gunjan's completed days and exercise checkmarks saved in this browser so you can start fresh from Day 1.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeResetModal()">Cancel</button>
+        <button type="button" class="btn-danger" onclick="confirmResetAll()">Reset Progress</button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // ==========================================
-        // 1. WORKOUT PLAN DATA CONFIGURATION
-        // ==========================================
-        const WORKOUT_ROUTINES = {
-            A: {
-                badge: "Routine A • Odd Days (1, 3, 5...)",
-                badgeClass: "bg-amber-100 text-amber-800",
-                title: "Lying Core & Vacuum Activation",
-                exercises: [
-                    {
-                        id: "a1",
-                        name: "Vacuum Exercises (Lying on Bed)",
-                        reps: "30 secs × 3 rounds",
-                        notes: "Exhale all air, pull stomach inward toward spine, hold gently.",
-                        youtubeUrl: "https://www.youtube.com/results?search_query=lying+stomach+vacuum+exercise+proper+form"
-                    },
-                    {
-                        id: "a2",
-                        name: "Ab Crunches",
-                        reps: "15 reps × 3 sets",
-                        notes: "Keep lower back pressed down, exhale as you lift shoulders.",
-                        youtubeUrl: "https://www.youtube.com/results?search_query=ab+crunches+proper+form+tutorial"
-                    },
-                    {
-                        id: "a3",
-                        name: "Scissors",
-                        reps: "15 reps × 3 sets",
-                        notes: "Engage lower abs, keep legs straight and controlled.",
-                        youtubeUrl: "https://www.youtube.com/results?search_query=scissors+abs+exercise+proper+form"
-                    }
-                ]
-            },
-            B: {
-                badge: "Routine B • Even Days (2, 4, 6...)",
-                badgeClass: "bg-sky-100 text-sky-800",
-                title: "Standing Vacuum & Spine Mobility",
-                exercises: [
-                    {
-                        id: "b1",
-                        name: "Vacuum Exercises (Standing)",
-                        reps: "30 secs × 3 rounds",
-                        notes: "Stand tall, hands on hips, exhale fully and draw belly button in.",
-                        youtubeUrl: "https://www.youtube.com/results?search_query=standing+stomach+vacuum+exercise+proper+form"
-                    },
-                    {
-                        id: "b2",
-                        name: "Cat-Camel Poses",
-                        reps: "3 rounds × 10 reps each",
-                        notes: "Move slowly with your breath to mobilize the spine.",
-                        youtubeUrl: "https://www.youtube.com/results?search_query=cat+camel+stretch+pose+proper+form"
-                    },
-                    {
-                        id: "b3",
-                        name: "Sit-Ups",
-                        reps: "15 reps × 3 sets",
-                        notes: "Controlled rise and slow descent without pulling on your neck.",
-                        youtubeUrl: "https://www.youtube.com/results?search_query=sit+ups+proper+form+tutorial"
-                    }
-                ]
-            }
-        };
+  <script>
+    /* =====================================================================
+       1. WORKOUT ROUTINE DEFINITIONS (ODD = ROUTINE A, EVEN = ROUTINE B)
+       ===================================================================== */
+    const ROUTINES = {
+      odd: {
+        badge: "Odd Day • Routine A",
+        badgeClass: "badge-odd",
+        title: "Lying Vacuum, Crunches & Scissors",
+        exercises: [
+          {
+            id: "vacuum_lying",
+            name: "Vacuum exercises lying on bed",
+            setsReps: "30 secs × 3",
+            cue: "Lie on your back, exhale completely, pull navel toward spine, and hold for 30 seconds.",
+            ytQuery: "vacuum exercise lying on bed stomach vacuum proper posture"
+          },
+          {
+            id: "ab_crunches",
+            name: "Ab crunches",
+            setsReps: "15 × 3",
+            cue: "Knees bent, lift shoulder blades gently using core without yanking your neck.",
+            ytQuery: "ab crunches proper form posture tutorial"
+          },
+          {
+            id: "scissors",
+            name: "Scissors",
+            setsReps: "15 × 3",
+            cue: "Keep lower back grounded and alternate controlled leg crosses.",
+            ytQuery: "scissors abs exercise proper form posture"
+          }
+        ]
+      },
+      even: {
+        badge: "Even Day • Routine B",
+        badgeClass: "badge-even",
+        title: "Standing Vacuum, Cat-Camel & Sit-Ups",
+        exercises: [
+          {
+            id: "vacuum_standing",
+            name: "Vacuum exercises standing",
+            setsReps: "30 secs × 3",
+            cue: "Stand tall with soft knees, exhale fully, draw stomach inward, and hold for 30 seconds.",
+            ytQuery: "standing stomach vacuum exercise proper posture"
+          },
+          {
+            id: "cat_camel",
+            name: "Cat camel poses",
+            setsReps: "3 rounds of 10 each",
+            cue: "On hands and knees, smoothly alternate rounding and arching your spine with your breath.",
+            ytQuery: "cat camel pose stretch proper form posture"
+          },
+          {
+            id: "sit_ups",
+            name: "Sit ups",
+            setsReps: "15 × 3",
+            cue: "Engage core to sit up smoothly and lower yourself down with control.",
+            ytQuery: "sit ups proper form posture tutorial"
+          }
+        ]
+      }
+    };
 
-        // ==========================================
-        // 2. APPLICATION STATE & LOCAL STORAGE
-        // ==========================================
-        const STORAGE_KEY = "gunjan_morning_workout_v1";
+    /* =====================================================================
+       2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE FOR GUNJAN322
+       ===================================================================== */
+    const STORAGE_KEY = "fitness_made_simplified_Gunjan322_30day_v1";
+    const TOTAL_DAYS = 30;
 
-        let appState = {
-            selectedDay: 1,
-            completedDays: {},      // e.g., { "1": true, "2": true }
-            exerciseChecks: {}      // e.g., { "1": { "a1": true, "a2": false } }
-        };
+    let state = {
+      selectedDay: 1,
+      completedDays: {},      // { "1": true, ... }
+      exerciseChecks: {},     // { "1": { "vacuum_lying": true, ... } }
+      chimeEnabled: true
+    };
 
-        function loadState() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    appState = {
-                        selectedDay: parsed.selectedDay || 1,
-                        completedDays: parsed.completedDays || {},
-                        exerciseChecks: parsed.exerciseChecks || {}
-                    };
-                } else {
-                    // Default to first incomplete day (Day 1)
-                    appState.selectedDay = 1;
-                }
-            } catch (e) {
-                console.error("Could not load state from localStorage:", e);
-            }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          const day = Number(parsed.selectedDay);
+          state.selectedDay = (day >= 1 && day <= TOTAL_DAYS) ? day : 1;
+          state.completedDays = (parsed.completedDays && typeof parsed.completedDays === "object") ? parsed.completedDays : {};
+          state.exerciseChecks = (parsed.exerciseChecks && typeof parsed.exerciseChecks === "object") ? parsed.exerciseChecks : {};
+          state.chimeEnabled = parsed.chimeEnabled !== undefined ? Boolean(parsed.chimeEnabled) : true;
         }
+      } catch (err) {
+        console.warn("Unable to read saved workout progress:", err);
+      }
+    }
 
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (e) {
-                console.error("Could not save state to localStorage:", e);
-            }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Unable to save workout progress:", err);
+      }
+    }
+
+    function getRoutineForDay(dayNum) {
+      return (dayNum % 2 === 1) ? ROUTINES.odd : ROUTINES.even;
+    }
+
+    /* =====================================================================
+       3. RENDERING PROGRESS, CALENDAR & ACTIVE WORKOUT ROUTINE
+       ===================================================================== */
+    function computeStreak() {
+      let streak = 0;
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        if (state.completedDays[String(d)]) {
+          streak += 1;
+        } else {
+          break;
         }
+      }
+      return streak;
+    }
 
-        // ==========================================
-        // 3. UI RENDERING FUNCTIONS
-        // ==========================================
-        function getRoutineForDay(dayNumber) {
-            return (dayNumber % 2 !== 0) ? WORKOUT_ROUTINES.A : WORKOUT_ROUTINES.B;
+    function renderProgress() {
+      const doneCount = Object.keys(state.completedDays).filter((k) => Boolean(state.completedDays[k])).length;
+      const streak = computeStreak();
+      const pct = Math.round((doneCount / TOTAL_DAYS) * 100);
+
+      document.getElementById("completed-count").textContent = `${doneCount}/${TOTAL_DAYS}`;
+      document.getElementById("streak-count").textContent = `${streak}d`;
+      document.getElementById("percent-count").textContent = `${pct}%`;
+
+      const track = document.getElementById("progress-bar-track");
+      const fill = document.getElementById("progress-bar-fill");
+      track.setAttribute("aria-valuenow", String(pct));
+      fill.style.width = `${pct}%`;
+
+      const encouragement = document.getElementById("progress-encouragement");
+      if (doneCount === 0) {
+        encouragement.textContent = "Ready when you are, Gunjan! Start Day 1 on an empty stomach.";
+      } else if (doneCount < 10) {
+        encouragement.textContent = `Great start, Gunjan! ${doneCount} morning${doneCount > 1 ? "s" : ""} completed with Coach Sushant.`;
+      } else if (doneCount < 25) {
+        encouragement.textContent = `Strong consistency! ${doneCount} of 30 mornings done—your core habit is locked in.`;
+      } else if (doneCount < TOTAL_DAYS) {
+        encouragement.textContent = `Almost there! ${TOTAL_DAYS - doneCount} day${TOTAL_DAYS - doneCount > 1 ? "s" : ""} left to finish your 30-day plan.`;
+      } else {
+        encouragement.textContent = "All 30 days completed! Send a message to Coach Sushant on WhatsApp to celebrate.";
+      }
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendar-grid");
+      grid.innerHTML = "";
+
+      for (let day = 1; day <= TOTAL_DAYS; day++) {
+        const key = String(day);
+        const isDone = Boolean(state.completedDays[key]);
+        const isSelected = state.selectedDay === day;
+        const isOdd = day % 2 === 1;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-tile";
+        if (isDone) btn.classList.add("completed");
+        if (isSelected) btn.classList.add("selected");
+        btn.setAttribute("aria-label", `Day ${day}, ${isOdd ? "Routine A" : "Routine B"}, ${isDone ? "Completed" : "Not completed"}`);
+        btn.onclick = () => selectDay(day);
+
+        const numEl = document.createElement("span");
+        numEl.className = "day-tile-num";
+        numEl.textContent = String(day);
+
+        const subEl = document.createElement("span");
+        subEl.className = "day-tile-sub";
+        subEl.textContent = isDone ? "✓ Done" : (isOdd ? "• A" : "• B");
+
+        btn.appendChild(numEl);
+        btn.appendChild(subEl);
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderActiveWorkout() {
+      const day = state.selectedDay;
+      const key = String(day);
+      const routine = getRoutineForDay(day);
+      const isDone = Boolean(state.completedDays[key]);
+      const checks = state.exerciseChecks[key] || {};
+
+      document.getElementById("active-day-badge").textContent = `Day ${day}`;
+
+      const rBadge = document.getElementById("active-routine-badge");
+      rBadge.textContent = routine.badge;
+      rBadge.className = `routine-badge ${routine.badgeClass}`;
+
+      document.getElementById("active-routine-title").textContent = routine.title;
+
+      const statusPill = document.getElementById("active-day-status");
+      const statusIcon = document.getElementById("status-icon");
+      const statusText = document.getElementById("status-text");
+      if (isDone) {
+        statusPill.classList.add("done");
+        statusIcon.textContent = "✓";
+        statusText.textContent = "Day Done";
+      } else {
+        statusPill.classList.remove("done");
+        statusIcon.textContent = "⏳";
+        statusText.textContent = "Not Done Yet";
+      }
+
+      const listEl = document.getElementById("exercise-list");
+      listEl.innerHTML = "";
+
+      routine.exercises.forEach((ex, idx) => {
+        const checked = Boolean(checks[ex.id]);
+        const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.ytQuery)}`;
+
+        const item = document.createElement("div");
+        item.className = "exercise-item";
+        if (checked) item.classList.add("completed");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "exercise-checkbox";
+        checkbox.checked = checked;
+        checkbox.setAttribute("aria-label", `Mark ${ex.name} as completed for Day ${day}`);
+        checkbox.addEventListener("change", () => toggleExercise(ex.id, checkbox.checked));
+
+        const link = document.createElement("a");
+        link.className = "exercise-link";
+        link.href = ytUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = `Search YouTube posture guide for ${ex.name}`;
+
+        const topRow = document.createElement("div");
+        topRow.className = "exercise-top-row";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "exercise-name";
+        nameSpan.textContent = `${idx + 1}. ${ex.name}`;
+
+        const repsSpan = document.createElement("span");
+        repsSpan.className = "exercise-reps";
+        repsSpan.textContent = ex.setsReps;
+
+        topRow.appendChild(nameSpan);
+        topRow.appendChild(repsSpan);
+
+        const cueP = document.createElement("p");
+        cueP.className = "exercise-cue";
+        cueP.textContent = ex.cue;
+
+        const ytCta = document.createElement("span");
+        ytCta.className = "youtube-cta";
+        ytCta.innerHTML = `<span>▶ Watch Posture on YouTube</span><span>↗</span>`;
+
+        link.appendChild(topRow);
+        link.appendChild(cueP);
+        link.appendChild(ytCta);
+
+        item.appendChild(checkbox);
+        item.appendChild(link);
+        listEl.appendChild(item);
+      });
+
+      const markBtn = document.getElementById("mark-day-btn");
+      const markIcon = document.getElementById("mark-day-btn-icon");
+      const markText = document.getElementById("mark-day-btn-text");
+      if (isDone) {
+        markBtn.classList.add("is-done");
+        markIcon.textContent = "✓";
+        markText.textContent = `Day ${day} Marked Done (Tap to Undo)`;
+      } else {
+        markBtn.classList.remove("is-done");
+        markIcon.textContent = "✓";
+        markText.textContent = `Mark Day ${day} Done`;
+      }
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderCalendar();
+      renderActiveWorkout();
+    }
+
+    /* =====================================================================
+       4. USER INTERACTIONS (DAY SELECTION, CHECKBOXES, MARK DAY DONE)
+       ===================================================================== */
+    function selectDay(day) {
+      if (day < 1 || day > TOTAL_DAYS) return;
+      state.selectedDay = day;
+      saveState();
+      renderCalendar();
+      renderActiveWorkout();
+    }
+
+    function toggleExercise(exerciseId, isChecked) {
+      const key = String(state.selectedDay);
+      if (!state.exerciseChecks[key]) {
+        state.exerciseChecks[key] = {};
+      }
+      state.exerciseChecks[key][exerciseId] = isChecked;
+
+      // If all exercises for this day are checked, automatically mark the day done
+      const routine = getRoutineForDay(state.selectedDay);
+      const allDone = routine.exercises.every((ex) => Boolean(state.exerciseChecks[key][ex.id]));
+      if (allDone && !state.completedDays[key]) {
+        state.completedDays[key] = true;
+        showToast(`All exercises checked! Day ${state.selectedDay} marked done.`);
+      } else if (!allDone && state.completedDays[key]) {
+        // Keep user control clear: if they uncheck an exercise, unmark day done
+        delete state.completedDays[key];
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function toggleActiveDayDone() {
+      const day = state.selectedDay;
+      const key = String(day);
+      const routine = getRoutineForDay(day);
+      const currentlyDone = Boolean(state.completedDays[key]);
+
+      if (currentlyDone) {
+        delete state.completedDays[key];
+        showToast(`Day ${day} unmarked.`);
+      } else {
+        state.completedDays[key] = true;
+        if (!state.exerciseChecks[key]) {
+          state.exerciseChecks[key] = {};
         }
-
-        function renderCalendar() {
-            const grid = document.getElementById("calendar-grid");
-            grid.innerHTML = "";
-
-            for (let day = 1; day <= 30; day++) {
-                const isSelected = appState.selectedDay === day;
-                const isCompleted = !!appState.completedDays[day];
-                const isOdd = day % 2 !== 0;
-
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.onclick = () => selectDay(day);
-
-                // Base classes
-                let classes = "relative flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border text-xs font-bold transition-all active:scale-95 ";
-
-                if (isCompleted && isSelected) {
-                    classes += "bg-emerald-600 text-white border-emerald-700 ring-2 ring-offset-2 ring-emerald-500 shadow-md";
-                } else if (isCompleted) {
-                    classes += "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100";
-                } else if (isSelected) {
-                    classes += "bg-slate-900 text-white border-slate-900 ring-2 ring-offset-2 ring-amber-400 shadow-md";
-                } else {
-                    classes += "bg-slate-50 text-slate-700 border-slate-200/80 hover:bg-white hover:border-slate-300";
-                }
-
-                btn.className = classes;
-
-                // Routine indicator dot or check icon
-                let indicatorHtml = "";
-                if (isCompleted) {
-                    indicatorHtml = `<i class="fa-solid fa-circle-check text-[11px] mt-1 ${isSelected ? 'text-emerald-200' : 'text-emerald-600'}"></i>`;
-                } else {
-                    const dotColor = isOdd ? "bg-amber-400" : "bg-sky-400";
-                    indicatorHtml = `<span class="w-1.5 h-1.5 rounded-full ${dotColor} mt-1.5"></span>`;
-                }
-
-                btn.innerHTML = `
-                    <span class="text-[10px] uppercase opacity-70 font-medium">Day</span>
-                    <span class="font-display text-sm leading-tight">${day}</span>
-                    ${indicatorHtml}
-                `;
-
-                grid.appendChild(btn);
-            }
-        }
-
-        function renderActiveWorkout() {
-            const day = appState.selectedDay;
-            const routine = getRoutineForDay(day);
-            const isDayDone = !!appState.completedDays[day];
-            const dayChecks = appState.exerciseChecks[day] || {};
-
-            // Update Header Badges
-            document.getElementById("selected-day-badge").textContent = `Day ${day}`;
-            const typeBadge = document.getElementById("routine-type-badge");
-            typeBadge.textContent = routine.badge;
-            typeBadge.className = `px-3 py-1 rounded-lg font-semibold text-xs ${routine.badgeClass}`;
-            document.getElementById("routine-heading").textContent = routine.title;
-
-            // Update Day Status Pill
-            const statusPill = document.getElementById("day-status-pill");
-            if (isDayDone) {
-                statusPill.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 flex items-center gap-1.5";
-                statusPill.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>Completed</span>`;
-            } else {
-                statusPill.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 flex items-center gap-1.5";
-                statusPill.innerHTML = `<i class="fa-regular fa-clock"></i><span>Pending</span>`;
-            }
-
-            // Render Exercises List
-            const listContainer = document.getElementById("exercise-list");
-            listContainer.innerHTML = "";
-
-            routine.exercises.forEach((ex, index) => {
-                const isChecked = !!dayChecks[ex.id];
-
-                const card = document.createElement("div");
-                card.className = `group rounded-2xl border p-4 transition-all flex items-start gap-3.5 ${
-                    isChecked
-                        ? "bg-emerald-50/50 border-emerald-200"
-                        : "bg-white border-slate-200 hover:border-amber-300 hover:shadow-sm"
-                }`;
-
-                card.innerHTML = `
-                    <!-- Individual Exercise Checkbox -->
-                    <div class="pt-0.5">
-                        <input type="checkbox"
-                               id="chk-${ex.id}"
-                               ${isChecked ? "checked" : ""}
-                               onchange="toggleExerciseCheck('${ex.id}')"
-                               aria-label="Mark ${ex.name} as done"
-                               class="custom-checkbox w-5 h-5 rounded-md border-2 border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer transition">
-                    </div>
-
-                    <!-- Clickable Exercise Info redirecting to YouTube Search -->
-                    <a href="${ex.youtubeUrl}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="flex-1 min-w-0 block">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-display font-bold text-sm sm:text-base ${isChecked ? 'line-through text-slate-400' : 'text-slate-900 group-hover:text-amber-600'} transition">
-                                ${index + 1}. ${ex.name}
-                            </span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
-                                ${ex.reps}
-                            </span>
-                        </div>
-                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                            ${ex.notes}
-                        </p>
-                        <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 group-hover:underline">
-                            <i class="fa-brands fa-youtube"></i>
-                            <span>Watch Posture Guide on YouTube</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </div>
-                    </a>
-                `;
-
-                listContainer.appendChild(card);
-            });
-
-            // Update Primary Complete Day Button
-            const markBtn = document.getElementById("mark-day-btn");
-            const markBtnText = document.getElementById("mark-day-btn-text");
-
-            if (isDayDone) {
-                markBtn.className = "w-full py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 transition-all active:scale-[0.99] flex items-center justify-center gap-2";
-                markBtn.innerHTML = `
-                    <i class="fa-solid fa-check-double text-lg text-emerald-600"></i>
-                    <span>Day ${day} Completed! (Tap to Undo)</span>
-                `;
-            } else {
-                markBtn.className = "w-full py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base text-white shadow-md transition-all active:scale-[0.99] flex items-center justify-center gap-2 accent-gradient hover:opacity-95";
-                markBtn.innerHTML = `
-                    <i class="fa-solid fa-circle-check text-lg"></i>
-                    <span>Mark Day ${day} as Completed</span>
-                `;
-            }
-        }
-
-        function updateProgressUI() {
-            const totalCompleted = Object.values(appState.completedDays).filter(Boolean).length;
-            const percentage = Math.round((totalCompleted / 30) * 100);
-
-            document.getElementById("completed-count").textContent = totalCompleted;
-            document.getElementById("completion-percent").textContent = `${percentage}%`;
-            document.getElementById("progress-bar").style.width = `${percentage}%`;
-
-            const motivationEl = document.getElementById("motivation-text");
-            if (totalCompleted === 0) {
-                motivationEl.textContent = "Start strong today, Gunjan! Consistency builds a strong core.";
-            } else if (totalCompleted < 10) {
-                motivationEl.textContent = `Awesome start! You've conquered ${totalCompleted} morning${totalCompleted > 1 ? 's' : ''}. Keep the momentum!`;
-            } else if (totalCompleted < 20) {
-                motivationEl.textContent = `You're building an unstoppable habit! Over one-third of the challenge done.`;
-            } else if (totalCompleted < 30) {
-                motivationEl.textContent = `Incredible discipline, Gunjan! Almost at the 30-day finish line!`;
-            } else {
-                motivationEl.textContent = `30/30 Days Completed! Champion effort — message Coach Sushant to celebrate!`;
-            }
-        }
-
-        // ==========================================
-        // 4. INTERACTION HANDLERS
-        // ==========================================
-        function selectDay(day) {
-            appState.selectedDay = day;
-            saveState();
-            renderCalendar();
-            renderActiveWorkout();
-        }
-
-        function toggleExerciseCheck(exerciseId) {
-            const day = appState.selectedDay;
-            if (!appState.exerciseChecks[day]) {
-                appState.exerciseChecks[day] = {};
-            }
-            appState.exerciseChecks[day][exerciseId] = !appState.exerciseChecks[day][exerciseId];
-
-            // Auto-check if all 3 exercises for the day are checked
-            const routine = getRoutineForDay(day);
-            const allChecked = routine.exercises.every(ex => appState.exerciseChecks[day][ex.id]);
-
-            if (allChecked && !appState.completedDays[day]) {
-                appState.completedDays[day] = true;
-                showToast(`All exercises done! Day ${day} marked complete!`);
-            }
-
-            saveState();
-            renderCalendar();
-            renderActiveWorkout();
-            updateProgressUI();
-        }
-
-        function toggleDayCompletion() {
-            const day = appState.selectedDay;
-            const currentlyDone = !!appState.completedDays[day];
-            const routine = getRoutineForDay(day);
-
-            if (!currentlyDone) {
-                appState.completedDays[day] = true;
-                // Also mark individual exercises checked for visual consistency
-                if (!appState.exerciseChecks[day]) appState.exerciseChecks[day] = {};
-                routine.exercises.forEach(ex => {
-                    appState.exerciseChecks[day][ex.id] = true;
-                });
-                showToast(`Way to go Gunjan! Day ${day} completed!`);
-            } else {
-                delete appState.completedDays[day];
-                showToast(`Day ${day} marked as pending.`, false);
-            }
-
-            saveState();
-            renderCalendar();
-            renderActiveWorkout();
-            updateProgressUI();
-        }
-
-        // ==========================================
-        // 5. BUILT-IN 30-SECOND VACUUM TIMER & CHIME
-        // ==========================================
-        let timerSeconds = 30;
-        let timerInterval = null;
-        let isTimerRunning = false;
-
-        function playGentleChime() {
-            try {
-                if (typeof Tone !== "undefined") {
-                    const synth = new Tone.Synth({
-                        oscillator: { type: "sine" },
-                        envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 1 }
-                    }).toDestination();
-                    const now = Tone.now();
-                    synth.triggerAttackRelease("C5", "8n", now);
-                    synth.triggerAttackRelease("E5", "8n", now + 0.15);
-                    synth.triggerAttackRelease("G5", "4n", now + 0.3);
-                }
-            } catch (e) {
-                // Audio fallback silent if blocked
-            }
-        }
-
-        function updateTimerDisplay() {
-            const display = document.getElementById("timer-display");
-            const ring = document.getElementById("timer-ring");
-            display.textContent = `${timerSeconds}s`;
-
-            if (isTimerRunning) {
-                ring.classList.add("timer-active-ring", "border-amber-500");
-            } else {
-                ring.classList.remove("timer-active-ring", "border-amber-500");
-            }
-        }
-
-        function toggleTimer() {
-            const btnText = document.getElementById("timer-btn-text");
-            const btnIcon = document.getElementById("timer-icon");
-
-            if (isTimerRunning) {
-                clearInterval(timerInterval);
-                isTimerRunning = false;
-                btnText.textContent = "Resume";
-                btnIcon.className = "fa-solid fa-play";
-                updateTimerDisplay();
-            } else {
-                if (timerSeconds <= 0) timerSeconds = 30;
-                isTimerRunning = true;
-                btnText.textContent = "Pause";
-                btnIcon.className = "fa-solid fa-pause";
-                updateTimerDisplay();
-
-                timerInterval = setInterval(() => {
-                    timerSeconds--;
-                    updateTimerDisplay();
-
-                    if (timerSeconds <= 0) {
-                        clearInterval(timerInterval);
-                        isTimerRunning = false;
-                        btnText.textContent = "Restart 30s";
-                        btnIcon.className = "fa-solid fa-play";
-                        updateTimerDisplay();
-                        playGentleChime();
-                        showToast("30-second vacuum hold complete! Breathe & relax.");
-                    }
-                }, 1000);
-            }
-        }
-
-        function resetTimer() {
-            clearInterval(timerInterval);
-            isTimerRunning = false;
-            timerSeconds = 30;
-            document.getElementById("timer-btn-text").textContent = "Start 30s";
-            document.getElementById("timer-icon").className = "fa-solid fa-play";
-            updateTimerDisplay();
-        }
-
-        // ==========================================
-        // 6. TOAST & RESET MODAL HELPERS
-        // ==========================================
-        let toastTimeout = null;
-
-        function showToast(message, isSuccess = true) {
-            const toast = document.getElementById("toast");
-            const msgEl = document.getElementById("toast-message");
-            const iconEl = document.getElementById("toast-icon");
-
-            msgEl.textContent = message;
-            iconEl.className = isSuccess
-                ? "fa-solid fa-circle-check text-emerald-400 text-lg"
-                : "fa-solid fa-circle-info text-amber-400 text-lg";
-
-            toast.classList.remove("opacity-0", "-translate-y-4");
-            toast.classList.add("opacity-100", "translate-y-0");
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove("opacity-100", "translate-y-0");
-                toast.classList.add("opacity-0", "-translate-y-4");
-            }, 3000);
-        }
-
-        function openResetModal() {
-            const modal = document.getElementById("reset-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeResetModal() {
-            const modal = document.getElementById("reset-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function confirmResetProgress() {
-            appState = {
-                selectedDay: 1,
-                completedDays: {},
-                exerciseChecks: {}
-            };
-            saveState();
-            closeResetModal();
-            resetTimer();
-            renderCalendar();
-            renderActiveWorkout();
-            updateProgressUI();
-            showToast("Progress reset to Day 1.", false);
-        }
-
-        // ==========================================
-        // 7. INITIALIZE APP ON LOAD
-        // ==========================================
-        window.addEventListener("DOMContentLoaded", () => {
-            loadState();
-            renderCalendar();
-            renderActiveWorkout();
-            updateProgressUI();
+        routine.exercises.forEach((ex) => {
+          state.exerciseChecks[key][ex.id] = true;
         });
-    </script>
+        showToast(`Awesome work, Gunjan! Day ${day} completed.`);
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    /* =====================================================================
+       5. BUILT-IN 30-SECOND COUNTDOWN TIMER & WEB AUDIO CHIME
+       ===================================================================== */
+    const VACUUM_SECONDS = 30;
+    let remainingSec = VACUUM_SECONDS;
+    let timerId = null;
+
+    function playCompletionChime() {
+      if (!state.chimeEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 gentle triad
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          const startTime = ctx.currentTime + idx * 0.14;
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.14, startTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.48);
+        });
+      } catch (err) {
+        // Ignore audio errors if device blocks sound
+      }
+    }
+
+    function updateTimerUI() {
+      const dial = document.getElementById("timer-dial");
+      const btnIcon = document.getElementById("timer-start-icon");
+      const btnLabel = document.getElementById("timer-start-label");
+
+      dial.textContent = `${remainingSec}s`;
+      const isRunning = timerId !== null;
+      dial.classList.toggle("running", isRunning);
+
+      if (isRunning) {
+        btnIcon.textContent = "❚❚";
+        btnLabel.textContent = "Pause";
+      } else {
+        btnIcon.textContent = "▶";
+        btnLabel.textContent = remainingSec < VACUUM_SECONDS && remainingSec > 0 ? "Resume" : "Start 30s";
+      }
+    }
+
+    function toggleTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+        updateTimerUI();
+        return;
+      }
+
+      if (remainingSec <= 0) {
+        remainingSec = VACUUM_SECONDS;
+      }
+
+      timerId = setInterval(() => {
+        remainingSec -= 1;
+        if (remainingSec <= 0) {
+          remainingSec = 0;
+          clearInterval(timerId);
+          timerId = null;
+          updateTimerUI();
+          playCompletionChime();
+          showToast("30-second vacuum hold complete! Relax & breathe.");
+          return;
+        }
+        updateTimerUI();
+      }, 1000);
+
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      remainingSec = VACUUM_SECONDS;
+      updateTimerUI();
+    }
+
+    /* =====================================================================
+       6. TOAST NOTIFICATIONS & RESET MODAL
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.remove("open");
+    }
+
+    function confirmResetAll() {
+      state = {
+        selectedDay: 1,
+        completedDays: {},
+        exerciseChecks: {},
+        chimeEnabled: state.chimeEnabled
+      };
+      saveState();
+      resetTimer();
+      closeResetModal();
+      renderAll();
+      showToast("Progress reset to Day 1.");
+    }
+
+    /* =====================================================================
+       7. INITIALIZATION
+       ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      const chimeCheckbox = document.getElementById("chime-enabled");
+      chimeCheckbox.checked = state.chimeEnabled;
+      chimeCheckbox.addEventListener("change", () => {
+        state.chimeEnabled = chimeCheckbox.checked;
+        saveState();
+      });
+
+      updateTimerUI();
+      renderAll();
+    });
+  </script>
 </body>
 </html>
 ```
