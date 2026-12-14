@@ -91,7 +91,7 @@
 
     <div class="glass note-card">
         <p class="stat-label" style="color:#f59e0b">⚠ Physio Note</p>
-        <p class="note-text">History of shoulder weakness and pain. Shoulder work (Day 1 and Day 5) is programmed light by design — prioritize strict form and controlled tempo over load. Stop any movement that reproduces sharp or pinching pain and report it to Coach Sushant.</p>
+        <p class="note-text">History of shoulder weakness and pain. Shoulder day is programmed light by design — prioritize strict form and controlled tempo over load. Stop any movement that reproduces sharp or pinching pain and report it to Coach Sushant.</p>
     </div>
 
     <div class="stat-grid">
@@ -101,7 +101,7 @@
         </div>
         <div class="glass stat-box">
             <p class="stat-label">Core</p>
-            <p class="stat-value" style="color:#f43f5e">Alternate Days</p>
+            <p class="stat-value" style="color:#f43f5e">Every Session</p>
         </div>
     </div>
 
@@ -132,74 +132,69 @@
 
         const days = [
             {
-                title: 'Day 1', subtitle: 'Chest & Shoulders (Pump)', caution: 'Shoulders Light',
+                title: 'Day 1', subtitle: 'Legs & Arms',
                 exercises: [
-                    ['Warm Up', '5-10 min'],
-                    ['Push Ups', '30 reps'],
-                    ['Chest Press Machine', '25 reps x 4 sets · Light weight (100 reps total)'],
-                    ['Incline Bench Press', '10 reps x 3 sets'],
-                    ['Cable Crossover', '15 reps x 3 sets'],
-                    ['Dumbbell Side Raises', '10 reps x 3 sets'],
-                    ['Plate Front Raises', '15 reps x 3 sets'],
-                    ['Barbell Upright Row', '10 reps x 3 sets'],
-                    ['Crunches', 'Abs · 15 reps x 4 sets'],
-                    ['Leg Raises', 'Abs · 15 reps x 3 sets'],
-                ]
-            },
-            {
-                title: 'Day 2', subtitle: 'Back & Biceps',
-                exercises: [
-                    ['Warm Up', '5-10 min'],
-                    ['Dumbbell Curl', '15 reps x 3 sets'],
-                    ['Preacher Curl', 'High reps · 25 / 20 / 15 / 10 · Increase weight every set'],
-                    ['Hammer Curl', '10 reps x 3 sets'],
-                    ['Lat Pulldown', '15 reps x 3 sets'],
-                    ['Seated Row', '10 reps x 4 sets'],
-                ]
-            },
-            {
-                title: 'Day 3', subtitle: 'Legs & Triceps',
-                exercises: [
-                    ['Warm Up', '5-10 min'],
-                    ['Bodyweight Squats', 'Superset 1 · 25 reps x 3 sets'],
-                    ['Tricep Dips on Bench', 'Superset 2 · 25 reps x 3 sets'],
-                    ['Leg Extension Machine', '15 reps x 3 sets'],
+                    ['Warm Up', 'Before you start'],
+                    ['Sit Ups', '15 reps x 3 sets · Superset with Bicycle Crunches'],
+                    ['Bicycle Crunches', '15 reps x 3 sets · Superset with Sit Ups'],
+                    ['Squats', '15 reps x 4 sets'],
+                    ['Leg Extension', '15 reps x 3 sets'],
                     ['Leg Curl', '15 reps x 3 sets'],
                     ['Leg Press', '10 reps x 3 sets'],
-                    ['Overhead Extension', '10 reps x 3 sets'],
-                    ['Pulley Push Down', '15 reps x 3 sets'],
+                    ['Preacher Curl', '15 reps x 5 sets'],
+                    ['Rope Push Down', '15 reps x 5 sets'],
                 ]
             },
             {
-                title: 'Day 4', subtitle: 'Chest & Back',
+                title: 'Day 2', subtitle: 'Chest & Back',
                 exercises: [
-                    ['Warm Up', '5-10 min'],
-                    ['Lat Pulldown Close Grip', '10 reps x 5 sets'],
-                    ['Bench Press', '10 reps x 5 sets'],
-                    ['Seated Row', '10 reps x 4 sets'],
-                    ['Incline Dumbbell Fly', '10 reps x 4 sets'],
+                    ['Warm Up', 'Before you start'],
+                    ['Leg Raises', '15 reps x 3 sets'],
+                    ['Russian Twist', '15 reps x 3 sets'],
+                    ['Chest Press Machine', '15 reps x 3 sets'],
+                    ['Chest Fly', '15 reps x 3 sets'],
+                    ['Cable Crossover', '15 reps x 3 sets'],
                     ['Lat Pulldown Wide Grip', '10 reps x 3 sets'],
-                    ['Cable Crossover', '10 reps x 3 sets'],
+                    ['Seated Row', '15 reps x 3 sets'],
+                    ['Lat Pulldown Close Grip', '10 reps x 3 sets'],
                 ]
             },
             {
-                title: 'Day 5', subtitle: 'Arms & Traps', caution: 'Shoulders Light',
+                title: 'Day 3', subtitle: 'Shoulders (Go Light)', caution: true,
                 exercises: [
-                    ['Warm Up', '5-10 min'],
-                    ['Incline Dumbbell Curl', 'Superset 1A · 15 reps x 3 sets'],
-                    ['Concentration Curl', 'Superset 1B · 15 reps x 3 sets'],
-                    ['Pulley Push Down', 'Superset 2A · 15 reps x 3 sets'],
-                    ['Overhead Extension on Pulley', 'Superset 2B · 15 reps x 3 sets'],
-                    ['Dumbbell Side Raises', 'Superset 3A · 15 reps x 3 sets'],
-                    ['Shrugs', 'Superset 3B · 15 reps x 3 sets'],
+                    ['Warm Up', 'Before you start'],
+                    ['Crunches', '25 reps x 4 sets'],
+                    ['Dumbbell Side Raises', '15 reps x 3 sets'],
+                    ['Dumbbell Front Raises', '10 reps x 3 sets'],
+                    ['Shoulder Press', '10 reps x 4 sets'],
+                    ['Barbell Upright Row', '10 reps x 4 sets'],
+                    ['Shrugs', '15 reps x 4 sets'],
                 ]
             },
             {
-                title: 'Alternate Days', subtitle: 'Core',
+                title: 'Day 4', subtitle: 'Arms',
                 exercises: [
-                    ['Crunches', '15 reps x 3 sets'],
-                    ['Leg Raises', '10 reps x 4 sets'],
-                    ['Pulley Crunches', '15 reps x 3 sets'],
+                    ['Sit Ups', '15 reps x 3 sets'],
+                    ['Leg Raises', '15 reps x 3 sets'],
+                    ['Dumbbell Curl', '10 reps x 4 sets · Superset with Overhead Extension'],
+                    ['Overhead Extension', '10 reps x 4 sets · Superset with Dumbbell Curl'],
+                    ['Hammer Curl', '10 reps x 4 sets · Superset with Skull Crusher'],
+                    ['Skull Crusher', '10 reps x 4 sets · Superset with Hammer Curl'],
+                    ['Barbell Curl', '10 reps x 4 sets · Superset with Tricep Dips on Bench'],
+                    ['Tricep Dips on Bench', '10 reps x 4 sets · Superset with Barbell Curl'],
+                    ['Forearm Curl', '15 reps x 3 sets'],
+                ]
+            },
+            {
+                title: 'Day 5', subtitle: 'Legs & Back',
+                exercises: [
+                    ['Bicycle Crunches', '15 reps x 3 sets'],
+                    ['Scissors', '15 reps x 3 sets'],
+                    ['Sumo Squats', '15 reps x 3 sets'],
+                    ['Lunges', '10 reps each leg x 3 sets'],
+                    ['Barbell Row', '10 reps x 4 sets'],
+                    ['Single Arm Dumbbell Row', '10 reps x 3 sets'],
+                    ['Pull Over on Bench', '10 reps x 3 sets'],
                 ]
             },
         ];
@@ -209,7 +204,7 @@
             <div class="glass phase-card ${i === 0 ? 'active' : ''}" onclick="this.classList.toggle('active')">
                 <div class="phase-head">
                     <div>
-                        <p class="phase-day-label ${d.caution ? 'caution' : ''}">${d.title}${d.caution ? ' · ' + d.caution : ''}</p>
+                        <p class="phase-day-label ${d.caution ? 'caution' : ''}">${d.title}${d.caution ? ' · Light Load' : ''}</p>
                         <h3 class="phase-title">${d.subtitle}</h3>
                     </div>
                     <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
