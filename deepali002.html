@@ -29,51 +29,17 @@
         .subtitle { font-size: 10px; font-weight: 900; text-transform: uppercase; color: #737373; letter-spacing: 0.2em; margin-top: 12px; }
 
         .note-card {
-            padding: 20px; margin-bottom: 24px;
+            padding: 20px; margin-bottom: 32px;
             border-left: 4px solid #f59e0b; background: rgba(245,158,11,0.06);
         }
         .note-card p:first-child { color: #f59e0b; }
         .note-text { font-size: 12px; color: #d4d4d4; font-style: italic; line-height: 1.6; margin: 8px 0 0; }
 
-        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
         .stat-box { padding: 16px; }
         .stat-value { font-size: 14px; font-weight: 900; font-style: italic; text-transform: uppercase; margin: 4px 0 0; }
+
         .stat-label { font-size: 8px; font-weight: 900; text-transform: uppercase; color: #737373; letter-spacing: 0.1em; margin: 0; }
-
-        /* Week Switcher Tabs */
-        .week-tabs {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-            padding: 6px; margin-bottom: 24px; border-radius: 18px;
-        }
-        .week-tab {
-            background: transparent; border: 1px solid transparent; color: #737373;
-            padding: 12px 16px; border-radius: 13px; cursor: pointer;
-            font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900;
-            text-transform: uppercase; letter-spacing: 0.12em;
-            transition: all 0.25s ease;
-        }
-        .week-tab.active {
-            background: rgba(225, 29, 72, 0.14);
-            border-color: rgba(225, 29, 72, 0.35);
-            color: #ffffff;
-        }
-
-        /* Collapsible Previous Week Drawer */
-        .archive-card {
-            margin-top: 24px; padding: 20px 24px; cursor: pointer;
-            border-left: 4px solid rgba(255,255,255,0.12);
-            transition: all 0.3s ease;
-        }
-        .archive-card.active {
-            border-left-color: #737373;
-            background: rgba(255,255,255,0.04);
-        }
-        .archive-head { display: flex; justify-content: space-between; align-items: center; }
-        .archive-title { font-size: 14px; font-weight: 900; text-transform: uppercase; font-style: italic; margin: 4px 0 0; color: #d4d4d4; }
-        .archive-card .chevron { color: #737373; }
-        .archive-card.active .chevron { transform: rotate(180deg); }
-        .archive-body { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.4s ease; }
-        .archive-card.active .archive-body { max-height: 8000px; opacity: 1; padding-top: 20px; }
 
         .day-list { display: flex; flex-direction: column; gap: 16px; }
         .phase-card {
@@ -131,14 +97,9 @@
         <p class="subtitle">Coached By Sushant · FMS</p>
     </header>
 
-    <div class="glass week-tabs">
-        <button id="tabWeek4" class="week-tab active" onclick="switchWeek(4)">Week 4 · Active</button>
-        <button id="tabWeek3" class="week-tab" onclick="switchWeek(3)">Week 3 · Previous</button>
-    </div>
-
     <div class="glass note-card">
         <p class="stat-label" style="color:#f59e0b">⚠ Coach Note</p>
-        <p id="coachNoteText" class="note-text"></p>
+        <p class="note-text">Week 1 — focus on strict form and a steady rhythm before chasing speed or load. Stop any movement that causes sharp or pinching pain and report it to Coach Sushant.</p>
     </div>
 
     <div class="stat-grid">
@@ -148,25 +109,11 @@
         </div>
         <div class="glass stat-box">
             <p class="stat-label">Phase</p>
-            <p id="phaseLabel" class="stat-value" style="color:#f43f5e">Week 4</p>
+            <p class="stat-value" style="color:#f43f5e">Week 1</p>
         </div>
     </div>
 
     <div id="protocolContainer" class="day-list"></div>
-
-    <!-- Collapsible Week 3 Drawer for quick reference while on Week 4 -->
-    <div id="week3Collapse" class="glass archive-card" onclick="toggleArchive(event)">
-        <div class="archive-head">
-            <div>
-                <p class="stat-label">Previous Phase · Reference</p>
-                <h3 class="archive-title">Week 3 Protocol (Tap to Expand)</h3>
-            </div>
-            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
-        <div class="archive-body" onclick="event.stopPropagation()">
-            <div id="week3ArchiveContainer" class="day-list"></div>
-        </div>
-    </div>
 
     <a href="https://wa.me/919899550279?text=Hi%20Coach%20Sushant!%20I%20have%20a%20question%20about%20my%20workout%20plan." class="cta-btn">
         Message Coach Sushant
@@ -185,228 +132,147 @@
                     <p class="ex-name">${name}</p>
                     <p class="ex-rx">${prescription}</p>
                 </div>
-                <a href="${ytLink(query || name)}" target="_blank" class="yt-btn" onclick="event.stopPropagation()">
+                <a href="${ytLink(query || name)}" target="_blank" class="yt-btn">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Form
                 </a>
             </div>`;
         }
 
-        const protocols = {
-            4: {
-                phase: 'Week 4',
-                note: 'Week 4 — core-integrated conditioning, high-round strength circuits, and a 10 km steady endurance test on Day 4. Keep transitions crisp between circuit movements and maintain strict core bracing under fatigue. Stop any movement that causes sharp or pinching pain and report it to Coach Sushant.',
-                days: [
-                    {
-                        title: 'Day 1', subtitle: 'Core Cardio',
-                        exercises: [
-                            'Main Conditioning',
-                            ['Treadmill Farmer Walk', '2 km brisk walk · 2.5–3 kg DB pair (0.5 km with weight / 0.25 km without)', 'dumbbell farmer walk on treadmill'],
-                            'Circuit A · 3 Rounds',
-                            ['Ab Crunches', '25 reps', 'ab crunches'],
-                            ['Scissors', '10 reps each side', 'scissor kicks ab exercise'],
-                            ['Plank Hold', '1 min', 'plank hold'],
-                            'Cardio Block',
-                            ['Cross Trainer', '100 calories', 'cross trainer elliptical'],
-                            'Circuit B · 3 Rounds',
-                            ['Bicycle Crunches', '25 reps each side', 'bicycle crunches'],
-                            ['Leg Raises', '15 reps', 'lying leg raises'],
-                            ['Boat Hold', '30 seconds', 'boat pose hold abs'],
-                            'Finisher',
-                            ['Bike / Stairmaster', '10 mins (if available)', 'stationary bike stairmaster workout'],
-                        ]
-                    },
-                    {
-                        title: 'Day 2', subtitle: 'Upper Core',
-                        exercises: [
-                            'Warm Up',
-                            ['Upper Body Warm Up', 'Light cardio + shoulder mobility', 'upper body workout warm up'],
-                            'Circuit A · 3 Rounds',
-                            ['Sit Ups', '15 reps', 'sit ups'],
-                            ['Dumbbell Row', '15 reps', 'dumbbell bent over row'],
-                            ['Plank Hold', '30 seconds', 'plank hold'],
-                            'Circuit B · 3 Rounds',
-                            ['Leg Raises', '15 reps', 'lying leg raises'],
-                            ['Dumbbell Shoulder Press', '15 reps', 'dumbbell shoulder press'],
-                            'Circuit C · 3 Rounds',
-                            ['Russian Twist', '15 reps each side', 'russian twist'],
-                            ['Overhead Extension', '15 reps', 'dumbbell overhead triceps extension'],
-                            'Circuit D · 3 Rounds',
-                            ['Dumbbell Curl', '15 reps', 'dumbbell bicep curl'],
-                            ['Hammer Curl', '15 reps', 'dumbbell hammer curl'],
-                            ['Plank Jacks', '15 reps', 'plank jacks'],
-                            'Finisher',
-                            ['Treadmill Incline Walk', '1 km', 'treadmill incline walk'],
-                        ]
-                    },
-                    {
-                        title: 'Day 3', subtitle: 'Lower Body Core',
-                        exercises: [
-                            'Warm Up',
-                            ['Lower Body Warm Up', 'Light cardio + hip mobility', 'lower body workout warm up'],
-                            'Circuit A · 3 Rounds',
-                            ['Bodyweight Squats', '25 reps', 'bodyweight squats'],
-                            ['Donkey Kicks', '15 reps each leg', 'donkey kicks'],
-                            ['Scissors', '15 reps each side', 'scissor kicks ab exercise'],
-                            'Circuit B · 3 Rounds',
-                            ['Lunges', '15 reps each leg', 'bodyweight lunges'],
-                            ['Leg Extension Machine', '25 reps', 'leg extension machine'],
-                            'Circuit C · 3 Rounds',
-                            ['Sumo Squats', '15 reps', 'sumo squat'],
-                            ['Leg Curl Machine', '25 reps', 'leg curl machine'],
-                            'Circuit D · 3 Rounds',
-                            ['Fire Hydrants', '15 reps each side', 'fire hydrant exercise'],
-                            ['Glute Bridge', '15 reps', 'glute bridge'],
-                            'Circuit E · 3 Rounds',
-                            ['Jack Knife', '15 reps', 'jackknife sit up'],
-                            ['Superman', '15 reps', 'superman back extension'],
-                            'Finisher',
-                            ['Cross Trainer', '100 calories', 'cross trainer elliptical'],
-                        ]
-                    },
-                    {
-                        title: 'Day 4', subtitle: 'Steady Pace Long Cardio',
-                        exercises: [
-                            ['Treadmill Endurance', '10 km (walk + jog mix)', 'treadmill walk jog endurance'],
-                        ]
-                    },
-                    {
-                        title: 'Day 5', subtitle: 'Upper Lower Core',
-                        exercises: [
-                            'Warm Up',
-                            ['Full Body Warm Up', 'Light cardio + dynamic mobility', 'full body workout warm up'],
-                            'Circuit A · 5 Rounds',
-                            ['Chest Press Machine', '25 reps', 'chest press machine'],
-                            ['Lat Pulldown', '15 reps', 'lat pulldown'],
-                            ['Squats', '15 reps', 'bodyweight squats'],
-                            'Circuit B · 5 Rounds',
-                            ['Chest Fly', '15 reps', 'pec deck chest fly machine'],
-                            ['Seated Row', '25 reps', 'seated cable row'],
-                            ['Sumo Squats', '15 reps', 'sumo squat'],
-                            'Circuit C · 5 Rounds',
-                            ['Dumbbell Curl', '15 reps', 'dumbbell bicep curl'],
-                            ['Overhead Extension', '15 reps', 'dumbbell overhead triceps extension'],
-                            ['Squat Hold', '30 seconds', 'wall sit squat hold'],
-                            'Circuit D · 5 Rounds',
-                            ['Sit Ups', '15 reps', 'sit ups'],
-                            ['Bicycle Crunches', '15 reps each side', 'bicycle crunches'],
-                            'Finisher',
-                            ['Stationary Bike', '10 mins', 'stationary exercise bike'],
-                        ]
-                    },
-                    {
-                        title: 'Day 6', subtitle: 'Core Cardio',
-                        exercises: [
-                            'Circuit A · 3 Rounds',
-                            ['Treadmill Jog', '1 km', 'running jog form'],
-                            ['Bicycle Crunches', '25 reps each side', 'bicycle crunches'],
-                            ['Sit Ups', '15 reps', 'sit ups'],
-                            ['Leg Raises', '10 reps', 'lying leg raises'],
-                            'Circuit B · 3 Rounds',
-                            ['Cross Trainer', '100 calories', 'cross trainer elliptical'],
-                            ['Russian Twist', '15 reps each side', 'russian twist'],
-                            ['Scissors', '15 reps each side', 'scissor kicks ab exercise'],
-                            ['Plank Hold', '1 min', 'plank hold'],
-                        ]
-                    },
+        // A string item = circuit / section label. An array item = [name, prescription, youtubeQuery]
+        const days = [
+            {
+                title: 'Day 1 · Monday', subtitle: 'Legs, Back Thigh · Cellulite Focus',
+                exercises: [
+                    'Warm Up',
+                    ['Incline Treadmill Walk', '1 km', 'incline treadmill walk'],
+                    'Circuit A · 3 Rounds',
+                    ['Walking Lunges (2.5 kg DB Pair)', '10 reps each leg', 'dumbbell walking lunges'],
+                    ['Leg Curl', '25 reps', 'leg curl machine'],
+                    ['Bicycle Crunches', '15 reps each side', 'bicycle crunches'],
+                    'Circuit B · 3 Rounds',
+                    ['Stiff Leg Deadlift', '15 reps · light weight', 'stiff leg deadlift'],
+                    ['Sumo Squats (DB)', '15 reps', 'dumbbell sumo squat'],
+                    ['Leg Raises', '15 reps', 'leg raises'],
+                    'Circuit C · 3 Rounds',
+                    ['Good Mornings', '10 reps', 'good morning exercise'],
+                    ['Side Kicks', '15 reps each side', 'standing side kicks exercise'],
+                    ['Sit Ups', '15 reps', 'sit ups'],
+                    'Strength',
+                    ['Leg Press', '25, 20, 15, 10, 5 reps · increase weight each set', 'leg press'],
+                    'Finisher',
+                    ['Cross Trainer', '10 mins', 'cross trainer elliptical'],
                 ]
             },
-            3: {
-                phase: 'Week 3',
-                note: 'Week 3 — focus on strict form and a steady rhythm before chasing speed or load. On the 600 rep days, break the reps into as many sets as you need to hit the target. Stop any movement that causes sharp or pinching pain and report it to Coach Sushant.',
-                days: [
-                    {
-                        title: 'Day 1 · Monday', subtitle: 'HIIT',
-                        exercises: [
-                            'Warm Up',
-                            ['Treadmill Brisk Walk', '1 km', 'treadmill brisk walking'],
-                            'Circuit A · 3 Rounds',
-                            ['Squat Press', '15 reps', 'dumbbell squat to press'],
-                            ['Jump Squats', '15 reps', 'jump squats'],
-                            ['Donkey Kicks', '15 reps', 'donkey kicks'],
-                            'Strength · 3 Sets Each',
-                            ['Chest Press Machine', '15 reps x 3 sets', 'chest press machine'],
-                            ['Lat Pulldown', '15 reps x 3 sets', 'lat pulldown'],
-                            'Circuit B · 3 Rounds',
-                            ['Dumbbell Shoulder Press', '15 reps', 'dumbbell shoulder press'],
-                            ['Dumbbell Curl', '15 reps', 'dumbbell bicep curl'],
-                            ['Overhead Extension', '15 reps', 'dumbbell overhead triceps extension'],
-                            'Core + Finisher',
-                            ['Sit Ups + Leg Raises', '10 reps x 3 sets', 'sit ups and leg raises'],
-                            ['Cross Trainer', '10 mins', 'cross trainer elliptical'],
-                        ]
-                    },
-                    {
-                        title: 'Day 2', subtitle: 'All Body Weight',
-                        exercises: [
-                            'Warm Up',
-                            ['Cross Trainer', '10 mins', 'cross trainer elliptical'],
-                            'Circuit A · 3 Rounds',
-                            ['Lunges', '15 reps each leg', 'bodyweight lunges'],
-                            ['Standing Side Kicks', '15 reps', 'standing side kicks exercise'],
-                            ['Burpees', '10 reps', 'burpees'],
-                            'Circuit B · 3 Rounds',
-                            ['Mountain Climbers', '25 reps each side', 'mountain climbers'],
-                            ['Fire Hydrants', '15 reps each side', 'fire hydrant exercise'],
-                            'Circuit C · 3 Rounds',
-                            ['Jumping Jacks', '50 reps', 'jumping jacks'],
-                            ['Tricep Dips', '20 reps', 'bench tricep dips'],
-                            ['Sumo Squats', '15 reps', 'sumo squat'],
-                            'Circuit D · 3 Rounds',
-                            ['Plank Hold', '30 seconds', 'plank hold'],
-                            ['Dead Bugs', '15 reps each side', 'dead bug exercise'],
-                        ]
-                    },
-                    {
-                        title: 'Day 3', subtitle: 'Steady Pace Cardio',
-                        exercises: [
-                            ['Steady Pace Cardio', '5 km target in 45 mins', 'steady state cardio'],
-                        ]
-                    },
-                    {
-                        title: 'Day 4', subtitle: 'Upper Body · 600 Rep Target',
-                        exercises: [
-                            'Warm Up',
-                            ['Treadmill Brisk Walk', '1 km', 'treadmill brisk walking'],
-                            '600 Rep Target · 10 Exercises x 60 Reps',
-                            ['Bench Press', '60 reps', 'barbell bench press'],
-                            ['Lat Pulldown', '60 reps', 'lat pulldown'],
-                            ['Dumbbell Curl', '60 reps', 'dumbbell bicep curl'],
-                            ['Pulley Push Down', '60 reps', 'cable triceps pushdown'],
-                            ['Shoulder Press Machine', '60 reps', 'shoulder press machine'],
-                            ['Chest Fly Machine', '60 reps', 'pec deck chest fly machine'],
-                            ['Seated Row', '60 reps', 'seated cable row'],
-                            ['Pulley Curl', '60 reps', 'cable bicep curl'],
-                            ['Tricep Dips', '60 reps', 'bench tricep dips'],
-                            ['Barbell Row', '60 reps', 'barbell bent over row'],
-                        ]
-                    },
-                    {
-                        title: 'Day 5', subtitle: 'Rest Day',
-                        rest: true,
-                        restText: 'Recovery day — no structured workout today.',
-                        exercises: []
-                    },
-                    {
-                        title: 'Day 6', subtitle: 'Lower Body · 600 Rep Target',
-                        exercises: [
-                            'Warm Up',
-                            ['Lower Body Warm Up', 'Light cardio + mobility', 'lower body workout warm up'],
-                            '600 Rep Target · 10 Exercises x 60 Reps',
-                            ['Leg Extension Machine', '60 reps', 'leg extension machine'],
-                            ['Leg Curl Machine', '60 reps', 'leg curl machine'],
-                            ['Lunges', '60 reps each leg', 'dumbbell lunges'],
-                            ['Squats (Weighted)', '60 reps', 'weighted squats'],
-                            ['Sumo Squats (Weighted)', '60 reps', 'weighted sumo squat'],
-                            ['Donkey Kicks', '60 reps each leg', 'donkey kicks'],
-                            ['Fire Hydrants', '60 reps each side', 'fire hydrant exercise'],
-                            ['Lying Side Kicks', '60 reps each side', 'lying side leg raise kicks'],
-                            ['Jump Squats', '60 reps', 'jump squats'],
-                            ['Calf Raises', '60 reps', 'standing calf raise'],
-                        ]
-                    },
+            {
+                title: 'Day 2', subtitle: 'Core Cardio',
+                exercises: [
+                    'Block A · 3 Rounds',
+                    ['Stepper Step Ups (5 kg DB Pair)', '25 reps each leg', 'dumbbell step ups'],
+                    'Circuit B · 3 Rounds',
+                    ['Bicycle Crunches', '25 reps each side', 'bicycle crunches'],
+                    ['Leg Raises', '10 reps', 'leg raises'],
+                    ['Plank Hold', '1 min', 'plank hold'],
+                    'Cardio',
+                    ['Treadmill Sprint', '1 km', 'treadmill sprint'],
+                    'Circuit C · 3 Rounds',
+                    ['Crunches', '25 reps', 'crunches'],
+                    ['Jack Knife', '15 reps', 'jack knife abs exercise'],
+                    ['Boat Hold', '30 seconds', 'boat pose hold'],
+                    'Finisher',
+                    ['Bike / Stairmaster (if available)', '10 mins', 'stairmaster'],
                 ]
-            }
-        };
+            },
+            {
+                title: 'Day 3', subtitle: 'Chest, Back, Core',
+                exercises: [
+                    'Warm Up',
+                    ['Treadmill Brisk Walk', '10 mins', 'treadmill brisk walk'],
+                    'Chest · 4 Rounds',
+                    ['Chest Press Machine', '25 reps · light weight', 'chest press machine'],
+                    'Back · 3 Rounds · Superset',
+                    ['Wide Grip Lat Pulldown', '15 reps', 'wide grip lat pulldown'],
+                    ['Close Grip Lat Pulldown', '15 reps', 'close grip lat pulldown'],
+                    'Circuit A · 3 Rounds',
+                    ['Sit Ups', '15 reps', 'sit ups'],
+                    ['Push Ups', '15 reps', 'push ups'],
+                    'Circuit B · 3 Rounds',
+                    ['Barbell Row', '15 reps', 'barbell bent over row'],
+                    ['Scissors', '15 reps each side', 'scissor kicks abs'],
+                    'Cardio',
+                    ['Treadmill Sprint', '1 km', 'treadmill sprint'],
+                    'Circuit C · 3 Rounds',
+                    ['Single Arm Dumbbell Row', '15 reps each arm', 'single arm dumbbell row'],
+                    ['Dumbbell Chest Fly', '15 reps', 'dumbbell chest fly'],
+                    ['Bench Jack Knives', '15 reps each side', 'bench jackknife abs'],
+                ]
+            },
+            {
+                title: 'Day 4', subtitle: 'Arms',
+                exercises: [
+                    'Warm Up',
+                    ['Cross Trainer', '10 mins', 'cross trainer elliptical'],
+                    'Circuit A · 4 Rounds',
+                    ['Dumbbell Curl', '15 reps', 'dumbbell bicep curl'],
+                    ['Overhead Extension', '15 reps', 'dumbbell overhead triceps extension'],
+                    'Circuit B · 3 Rounds',
+                    ['Preacher Curl', '15 reps', 'preacher curl'],
+                    ['Triceps Dips on Bench', '15 reps', 'bench triceps dips'],
+                    'Circuit C · 4 Rounds',
+                    ['Rope Hammer Curl (Pulley)', '15 reps', 'cable rope hammer curl'],
+                    ['Rope Push Down', '15 reps', 'rope triceps pushdown'],
+                    'Circuit D · 3 Rounds',
+                    ['Close Grip Push Ups', '15 reps', 'close grip push ups'],
+                    ['Sit Ups', '15 reps', 'sit ups'],
+                    ['Russian Twist', '15 reps each side', 'russian twist'],
+                    'Finisher',
+                    ['Bike Sprint', '10 km · 7 mins max', 'stationary bike sprint'],
+                ]
+            },
+            {
+                title: 'Day 5', subtitle: 'Legs, Core',
+                exercises: [
+                    'Warm Up',
+                    ['Incline Treadmill Walk', '1 km', 'incline treadmill walk'],
+                    'Circuit A · 3 Rounds',
+                    ['Hip Thrusters', '15 reps', 'hip thrust'],
+                    ['Donkey Kicks', '15 reps', 'donkey kicks'],
+                    'Circuit B · 4 Rounds',
+                    ['Romanian Deadlift', '10 reps', 'romanian deadlift'],
+                    ['Plank Hold', '30 seconds', 'plank hold'],
+                    'Circuit C · 3 Rounds',
+                    ['Smith Machine Squats', '15 reps', 'smith machine squats'],
+                    ['Smith Machine Lunges', '10 reps each leg', 'smith machine lunges'],
+                    'Circuit D · 3 Rounds',
+                    ['Donkey Kicks', '15 reps each leg', 'donkey kicks'],
+                    ['Fire Hydrants', '15 reps each side', 'fire hydrant exercise'],
+                    ['Weighted Sit Ups (DB)', '10 reps', 'dumbbell weighted sit up'],
+                    'Finisher',
+                    ['Cross Trainer', '10 mins', 'cross trainer elliptical'],
+                ]
+            },
+            {
+                title: 'Day 6', subtitle: 'Shoulders, Core',
+                exercises: [
+                    'Warm Up',
+                    ['Treadmill', '1 km', 'treadmill walking'],
+                    'Circuit A · 3 Rounds',
+                    ['Dumbbell Side Raises', '15 reps', 'dumbbell lateral raise'],
+                    ['Standing Side Kicks', '15 reps', 'standing side kicks exercise'],
+                    'Circuit B · 3 Rounds',
+                    ['Dumbbell Front Raises', '15 reps', 'dumbbell front raise'],
+                    ['Wood Chops', '15 reps each side', 'wood chop exercise'],
+                    'Circuit C · 4 Rounds',
+                    ['Dumbbell Shoulder Press', '15 reps', 'dumbbell shoulder press'],
+                    ['Dumbbell Shrugs', '15 reps', 'dumbbell shrugs'],
+                    'Circuit D · 3 Rounds',
+                    ['Sprint', '0.5 km', 'treadmill sprint'],
+                    ['Sit Ups', '25 reps', 'sit ups'],
+                    ['Leg Raises', '15 reps', 'leg raises'],
+                    ['Bicycle Crunches', '15 reps each side', 'bicycle crunches'],
+                    ['Plank Hold', '30 seconds', 'plank hold'],
+                ]
+            },
+        ];
 
         function renderContent(d) {
             if (d.rest) return `<p class="rest-text">${d.restText}</p>`;
@@ -417,44 +283,21 @@
             ).join('');
         }
 
-        function renderDayCards(days, openFirst = true) {
-            return days.map((d, i) => `
-                <div class="glass phase-card ${openFirst && i === 0 ? 'active' : ''}" onclick="this.classList.toggle('active')">
-                    <div class="phase-head">
-                        <div>
-                            <p class="phase-day-label ${d.caution ? 'caution' : ''}">${d.title}${d.caution ? ' · Light Load' : ''}</p>
-                            <h3 class="phase-title">${d.subtitle}</h3>
-                        </div>
-                        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+        const container = document.getElementById('protocolContainer');
+        container.innerHTML = days.map((d, i) => `
+            <div class="glass phase-card ${i === 0 ? 'active' : ''}" onclick="this.classList.toggle('active')">
+                <div class="phase-head">
+                    <div>
+                        <p class="phase-day-label ${d.caution ? 'caution' : ''}">${d.title}${d.caution ? ' · Light Load' : ''}</p>
+                        <h3 class="phase-title">${d.subtitle}</h3>
                     </div>
-                    <div class="phase-content">
-                        ${renderContent(d)}
-                    </div>
+                    <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
                 </div>
-            `).join('');
-        }
-
-        function switchWeek(weekNum) {
-            const data = protocols[weekNum];
-            document.getElementById('tabWeek4').classList.toggle('active', weekNum === 4);
-            document.getElementById('tabWeek3').classList.toggle('active', weekNum === 3);
-            document.getElementById('coachNoteText').textContent = data.note;
-            document.getElementById('phaseLabel').textContent = data.phase;
-            document.getElementById('protocolContainer').innerHTML = renderDayCards(data.days, true);
-
-            const archiveDrawer = document.getElementById('week3Collapse');
-            archiveDrawer.style.display = weekNum === 4 ? 'block' : 'none';
-            archiveDrawer.classList.remove('active');
-        }
-
-        function toggleArchive(event) {
-            const card = document.getElementById('week3Collapse');
-            card.classList.toggle('active');
-        }
-
-        // Pre-populate collapsed Week 3 archive and initialize Week 4 view
-        document.getElementById('week3ArchiveContainer').innerHTML = renderDayCards(protocols[3].days, false);
-        switchWeek(4);
+                <div class="phase-content">
+                    ${renderContent(d)}
+                </div>
+            </div>
+        `).join('');
     </script>
 </body>
 </html>
