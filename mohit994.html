@@ -92,17 +92,17 @@
 
     <div class="glass note-card">
         <p class="stat-label" style="color:#f59e0b">⚠ Physio Note</p>
-        <p class="note-text">History of shoulder weakness and pain. Shoulder day is programmed light by design — prioritize strict form and controlled tempo over load. Stop any movement that reproduces sharp or pinching pain and report it to Coach Sushant.</p>
+        <p class="note-text">History of shoulder weakness and pain. Keep all shoulder work on Day 2 light — prioritize strict form and controlled tempo over load. Stop any movement that reproduces sharp or pinching pain and report it to Coach Sushant.</p>
     </div>
 
     <div class="stat-grid">
         <div class="glass stat-box">
             <p class="stat-label">Split</p>
-            <p class="stat-value">5 Day Body Split</p>
+            <p class="stat-value">5 Day Split</p>
         </div>
         <div class="glass stat-box">
             <p class="stat-label">Core</p>
-            <p class="stat-value" style="color:#f43f5e">Every Session</p>
+            <p class="stat-value" style="color:#f43f5e">Alternate Days</p>
         </div>
     </div>
 
@@ -133,69 +133,75 @@
 
         const days = [
             {
-                title: 'Day 1', subtitle: 'Legs & Arms',
+                title: 'Day 1', subtitle: 'Pull (Back, Biceps, Traps)',
                 exercises: [
-                    ['Warm Up', 'Before you start'],
-                    ['Sit Ups', '15 reps x 3 sets · Superset with Bicycle Crunches'],
-                    ['Bicycle Crunches', '15 reps x 3 sets · Superset with Sit Ups'],
-                    ['Squats', '15 reps x 4 sets'],
-                    ['Leg Extension', '15 reps x 3 sets'],
-                    ['Leg Curl', '15 reps x 3 sets'],
-                    ['Leg Press', '10 reps x 3 sets'],
-                    ['Preacher Curl', '15 reps x 5 sets'],
-                    ['Rope Push Down', '15 reps x 5 sets'],
-                ]
-            },
-            {
-                title: 'Day 2', subtitle: 'Chest & Back',
-                exercises: [
-                    ['Warm Up', 'Before you start'],
-                    ['Leg Raises', '15 reps x 3 sets'],
-                    ['Russian Twist', '15 reps x 3 sets'],
-                    ['Chest Press Machine', '15 reps x 3 sets'],
-                    ['Chest Fly', '15 reps x 3 sets'],
-                    ['Cable Crossover', '15 reps x 3 sets'],
-                    ['Lat Pulldown Wide Grip', '10 reps x 3 sets'],
+                    ['Warm Up Walk', '10 mins'],
+                    ['Lat Pulldown Close Grip', '15 reps x 2 sets'],
+                    ['Lat Pulldown Wide Grip', '15 reps x 2 sets'],
                     ['Seated Row', '15 reps x 3 sets'],
-                    ['Lat Pulldown Close Grip', '10 reps x 3 sets'],
+                    ['Preacher Curl', '10 reps x 3 sets'],
+                    ['Dumbbell Curl', '10 reps x 2 sets'],
+                    ['Hammer Curl', '10 reps x 2 sets'],
+                    ['Shrugs', '15 reps x 3 sets'],
                 ]
             },
             {
-                title: 'Day 3', subtitle: 'Shoulders (Go Light)', caution: true,
+                title: 'Day 2', subtitle: 'Push (Chest, Shoulders, Triceps)',
                 exercises: [
                     ['Warm Up', 'Before you start'],
-                    ['Crunches', '25 reps x 4 sets'],
-                    ['Dumbbell Side Raises', '15 reps x 3 sets'],
-                    ['Dumbbell Front Raises', '10 reps x 3 sets'],
-                    ['Shoulder Press', '10 reps x 4 sets'],
-                    ['Barbell Upright Row', '10 reps x 4 sets'],
-                    ['Shrugs', '15 reps x 4 sets'],
+                    ['Chest Press Machine', '15 reps x 3 sets'],
+                    ['Chest Fly Machine', '15 reps x 3 sets'],
+                    ['Incline Bench Press', '10 reps x 3 sets'],
+                    ['Cable Crossover', '10 reps x 3 sets'],
+                    ['Dumbbell Side Raises', '15 reps x 2 sets'],
+                    ['Shoulder Press Machine', '10 reps x 2 sets'],
+                    ['Pulley Push Down', '15 reps x 3 sets'],
+                    ['Dumbbell Overhead Extension', '10 reps x 3 sets'],
                 ]
             },
             {
-                title: 'Day 4', subtitle: 'Arms',
+                title: 'Day 3', subtitle: 'Legs',
                 exercises: [
-                    ['Sit Ups', '15 reps x 3 sets'],
-                    ['Leg Raises', '15 reps x 3 sets'],
-                    ['Dumbbell Curl', '10 reps x 4 sets · Superset with Overhead Extension'],
-                    ['Overhead Extension', '10 reps x 4 sets · Superset with Dumbbell Curl'],
-                    ['Hammer Curl', '10 reps x 4 sets · Superset with Skull Crusher'],
-                    ['Skull Crusher', '10 reps x 4 sets · Superset with Hammer Curl'],
-                    ['Barbell Curl', '10 reps x 4 sets · Superset with Tricep Dips on Bench'],
-                    ['Tricep Dips on Bench', '10 reps x 4 sets · Superset with Barbell Curl'],
+                    ['Warm Up Bike / Cross Trainer', '10 mins'],
+                    ['Leg Extension Machine', '15 reps x 3 sets'],
+                    ['Leg Curl Machine', '15 reps x 3 sets'],
+                    ['Leg Press', '10 reps x 3 sets'],
+                    ['Squats', '10 reps x 3 sets'],
+                    ['Calf Raises', '15 reps x 3 sets'],
+                    ['Bike', '5 mins · Finisher'],
+                ]
+            },
+            {
+                title: 'Day 4', subtitle: 'Chest & Back',
+                exercises: [
+                    ['Warm Up', 'Before you start'],
+                    ['Flat Dumbbell Chest Press', '15 reps x 3 sets'],
+                    ['Dumbbell Chest Fly', '15 reps x 3 sets'],
+                    ['Cable Crossover', '15 reps x 4 sets'],
+                    ['Lat Pulldown', '15 reps x 3 sets'],
+                    ['Seated Row', '15 reps x 3 sets'],
+                    ['Single Arm Dumbbell Row', '15 reps x 3 sets'],
+                ]
+            },
+            {
+                title: 'Day 5', subtitle: 'Arms',
+                exercises: [
+                    ['Warm Up', 'Before you start'],
+                    ['Incline Dumbbell Curl', '10 reps x 3 sets · Superset with Single Arm Overhead Extension'],
+                    ['Single Arm Overhead Extension', '15 reps x 3 sets · Superset with Incline Dumbbell Curl'],
+                    ['Barbell Curl', '10 reps x 3 sets · Superset with Skull Crusher'],
+                    ['Skull Crusher', '10 reps x 3 sets · Superset with Barbell Curl'],
+                    ['Pulley Curl', '15 reps x 3 sets · Superset with Rope Push Down'],
+                    ['Rope Push Down', '15 reps x 3 sets · Superset with Pulley Curl'],
                     ['Forearm Curl', '15 reps x 3 sets'],
                 ]
             },
             {
-                title: 'Day 5', subtitle: 'Legs & Back',
+                title: 'Alternate Days', subtitle: 'Core',
                 exercises: [
-                    ['Bicycle Crunches', '15 reps x 3 sets'],
-                    ['Scissors', '15 reps x 3 sets'],
-                    ['Sumo Squats', '15 reps x 3 sets'],
-                    ['Lunges', '10 reps each leg x 3 sets'],
-                    ['Barbell Row', '10 reps x 4 sets'],
-                    ['Single Arm Dumbbell Row', '10 reps x 3 sets'],
-                    ['Pull Over on Bench', '10 reps x 3 sets'],
+                    ['Ab Crunches', '15 reps x 3 sets'],
+                    ['Bicycle Crunches', '15 reps x 2 sets'],
+                    ['Leg Raises', '10 reps x 3 sets'],
                 ]
             },
         ];
