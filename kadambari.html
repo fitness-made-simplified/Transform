@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMS | Kadambari's Workout Plan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        * { box-sizing: border-box; }
+        body {
+            background-color: #050505; color: #ffffff; font-family: 'Inter', sans-serif;
+            margin: 0 auto; max-width: 640px; padding: 24px; padding-bottom: 64px; -webkit-tap-highlight-color: transparent;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+        }
+
+        header { margin-bottom: 24px; }
+        .back-link {
+            color: #f43f5e; font-weight: 900; text-transform: uppercase; font-size: 11px;
+            letter-spacing: 0.15em; margin-bottom: 24px; display: block;
+        }
+        h1 { font-size: 36px; font-weight: 900; text-transform: uppercase; font-style: italic; line-height: 1; margin: 0; }
+        .subtitle { font-size: 11px; font-weight: 900; text-transform: uppercase; color: #a3a3a3; letter-spacing: 0.2em; margin-top: 12px; }
+
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+        .stat-box { padding: 16px; }
+        .stat-value { font-size: 14px; font-weight: 900; font-style: italic; text-transform: uppercase; margin: 4px 0 0; }
+
+        .stat-label { font-size: 11px; font-weight: 900; text-transform: uppercase; color: #a3a3a3; letter-spacing: 0.1em; margin: 0; }
+
+        .day-list { display: flex; flex-direction: column; gap: 16px; }
+        .phase-card { padding: 20px; border-left: 4px solid #e11d48; background: rgba(225, 29, 72, 0.05); }
+        .phase-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .phase-title { font-size: 20px; font-weight: 900; text-transform: uppercase; font-style: italic; line-height: 1; margin: 0; }
+        .sets { background: #e11d48; color: #fff; font-size: 12px; font-weight: 900; text-transform: uppercase; padding: 6px 12px; border-radius: 99px; }
+
+        .exercise-row {
+            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .exercise-row:last-child { border-bottom: none; }
+        .ex-name { font-size: 16px; font-weight: 700; color: #f5f5f5; margin: 0; }
+        .ex-rx { font-size: 13px; color: #a3a3a3; text-transform: uppercase; font-weight: 700; letter-spacing: 0.1em; margin: 4px 0 0; }
+        .yt-btn {
+            flex-shrink: 0; display: flex; align-items: center; gap: 4px;
+            background: rgba(225,29,72,0.12); border: 1px solid rgba(225,29,72,0.25);
+            padding: 12px 14px; border-radius: 10px; font-size: 12px; font-weight: 900;
+            text-transform: uppercase; color: #fb7185;
+        }
+        .yt-btn:active { transform: scale(0.95); }
+
+        .coach-card { padding: 20px; margin-top: 32px; }
+        .coach-name { font-size: 20px; font-weight: 900; font-style: italic; text-transform: uppercase; margin: 6px 0 12px; }
+        .coach-card ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; color: #e5e5e5; }
+        .coach-card li::before { content: '\2713'; color: #f43f5e; font-weight: 900; margin-right: 10px; }
+        .outline-btn {
+            display: block; text-align: center; margin-top: 16px; padding: 14px; border-radius: 14px;
+            border: 1px solid #e11d48; color: #fb7185; font-size: 12px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.08em;
+        }
+
+        .cta-btn {
+            width: 100%; margin-top: 32px; padding: 16px; border-radius: 16px;
+            font-weight: 900; text-transform: uppercase; font-size: 14px; letter-spacing: 0.1em;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%); color: #fff;
+        }
+        .cta-btn:active { transform: scale(0.97); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-link">← Fitness Made Simplified</a>
+        <h1>Kadambari</h1>
+        <p class="subtitle">Coached By Sushant · FMS</p>
+    </header>
+
+    <div class="stat-grid">
+        <div class="glass stat-box">
+            <p class="stat-label">Workout for</p>
+            <p class="stat-value" id="planDate"></p>
+        </div>
+        <div class="glass stat-box">
+            <p class="stat-label">Do each superset</p>
+            <p class="stat-value" style="color:#f43f5e">3 Sets</p>
+        </div>
+    </div>
+
+    <div id="workout" class="day-list"></div>
+
+    <section class="glass coach-card">
+        <p class="stat-label">Your Coach</p>
+        <h2 class="coach-name">Sushant</h2>
+        <ul>
+            <li>Bachelors in Physiotherapy (BPT)</li>
+            <li>ACE Certified Personal Trainer</li>
+            <li>ACE Nutrition Specialist</li>
+            <li>Coaching since 2008</li>
+        </ul>
+        <a href="coach.html" class="outline-btn">See all qualifications</a>
+    </section>
+
+    <a href="https://wa.me/919899550279?text=Hi%20Coach%20Sushant!%20This%20is%20Kadambari.%20I%20have%20a%20question%20about%20my%20workout." target="_blank" rel="noopener" class="cta-btn">
+        WhatsApp Coach Sushant
+    </a>
+
+    <script>
+        // ===== EDIT HERE FOR THE NEXT WORKOUT =====
+        // Each line: ['Name', 'Reps', 'YouTube search words']
+        const planDate = '2 Jan 2027';
+        const sets = 3;
+        const supersets = [
+            [
+                ['Jumping Jacks', '30 reps', 'jumping jacks'],
+                ['Dumbbell Row', '15 reps', 'dumbbell bent over row'],
+                ['Glute Bridge (Floor)', '15 reps', 'floor glute bridge'],
+            ],
+            [
+                ['Lunges', '15 reps each leg', 'lunges'],
+                ['Dumbbell Deadlift', '15 reps', 'dumbbell deadlift'],
+                ['Dumbbell Row', '15 reps', 'dumbbell bent over row'],
+            ],
+            [
+                ['Dumbbell Side Raises', '15 reps', 'dumbbell side lateral raise'],
+                ['Overhead Extension', '15 reps', 'dumbbell overhead tricep extension'],
+                ['Crunches', '15 reps', 'ab crunches'],
+            ],
+            [
+                ['Donkey Kicks', '20 reps each leg', 'donkey kicks exercise'],
+                ['Leg Raises', '15 reps', 'lying leg raises'],
+                ['Plank Hold', '45 seconds', 'forearm plank hold'],
+            ],
+            [
+                ['Fire Hydrants', '15 reps each leg', 'fire hydrant exercise'],
+                ['Plank Reach', '15 reps each arm', 'plank reach exercise'],
+                ['Push Ups', '15 reps', 'push ups'],
+            ],
+        ];
+        // ==========================================
+
+        const ytLink = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' correct form tutorial');
+
+        document.getElementById('planDate').textContent = planDate;
+        document.getElementById('workout').innerHTML = supersets.map((list, i) => `
+            <section class="glass phase-card">
+                <div class="phase-head">
+                    <h2 class="phase-title">Superset ${i + 1}</h2>
+                    <span class="sets">${sets} sets</span>
+                </div>
+                ${list.map(([name, reps, q]) => `
+                <div class="exercise-row">
+                    <div>
+                        <p class="ex-name">${name}</p>
+                        <p class="ex-rx">${reps}</p>
+                    </div>
+                    <a href="${ytLink(q)}" target="_blank" rel="noopener" class="yt-btn" aria-label="Watch ${name} form on YouTube">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Form
+                    </a>
+                </div>`).join('')}
+            </section>`).join('');
+    </script>
+</body>
+</html>
